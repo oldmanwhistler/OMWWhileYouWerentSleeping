@@ -15,7 +15,8 @@ PATCH_FILE = ROOT / "Patches" / "PatchHediffDurations.xml"
 MENU_FILE = ROOT / "Defs" / "Menu" / "Menu.xml"
 TEST_LIST_FILE = ROOT / ".." / "OMWWhileYouWerentSleepingTests" / "Defs" / "TestHediffs.xml"
 SETTING_CLASS = "XmlExtensions.Setting.Text"
-DROPDOWN_CLASS = "XmlExtensions.Setting.DropdownButton"
+BUTTON_CLASS = "XmlExtensions.Setting.Button"
+FLOAT_MENU_CLASS = "XmlExtensions.Action.FloatMenu"
 TICKS_PER_DAY = 60_000
 TICKS_PER_HOUR = 2_500
 OUR_MOD_ID = "oldmanwhistler.WhileYouWerentSleeping"
@@ -297,17 +298,23 @@ def build_menu(definitions: dict[str, dict[str, object]]) -> ET.Element:
             values = definition["duration_values"]
             keys_by_unit = duration_action_keys(def_name, len(values))
             may_require = {} if mod_id == "Ludeon.RimWorld.Core" else {"MayRequire": mod_id}
-            dropdown = ET.SubElement(
+            button = ET.SubElement(
                 settings,
                 "li",
-                {"Class": DROPDOWN_CLASS, **may_require},
+                {"Class": BUTTON_CLASS, **may_require},
             )
-            ET.SubElement(dropdown, "key").text = key
-            ET.SubElement(dropdown, "defaultValue").text = "1"
             label = str(definition["label"])
             display_label = label[0].upper() + label[1:]
-            ET.SubElement(dropdown, "label").text = f"{display_label} ({def_name})"
-            options = ET.SubElement(dropdown, "options")
+            ET.SubElement(button, "label").text = f"{display_label} ({def_name})"
+            button_actions = ET.SubElement(button, "actions")
+            float_menu = ET.SubElement(
+                button_actions,
+                "li",
+                {"Class": FLOAT_MENU_CLASS},
+            )
+            ET.SubElement(float_menu, "key").text = key
+            ET.SubElement(float_menu, "defaultValue").text = "1"
+            options = ET.SubElement(float_menu, "options")
             for percent in range(0, 101, 5):
                 option = ET.SubElement(options, "li")
                 ET.SubElement(option, "label").text = f"{percent}%"
@@ -319,11 +326,6 @@ def build_menu(definitions: dict[str, dict[str, object]]) -> ET.Element:
                 {"Class": SETTING_CLASS, **may_require},
             )
             text = ET.SubElement(description_item, "text")
-            tick_tokens = duration_tokens(
-                {index: name for index, name in enumerate(keys_by_unit["ticks"])},
-                len(values),
-                "ticks",
-            )
             day_tokens = duration_tokens(
                 {index: name for index, name in enumerate(keys_by_unit["days"])},
                 len(values),
@@ -338,8 +340,8 @@ def build_menu(definitions: dict[str, dict[str, object]]) -> ET.Element:
             display_key = f"{key}Display"
             description = str(definition["description"]).replace("\\n", "\n")
             text.text = (
-                f"<b>{title} ({def_name}) - {{{display_key}}}%</b>\n\n"
-                f"{tick_tokens} ticks, {day_tokens} days or {hour_tokens} hours\n\n"
+                f"<b>{title} ({def_name}) - {{{display_key}}}%</b> --  "
+                f"{day_tokens} days or {hour_tokens} hours\n\n"
                 f"{description}\n"
             )
             keys = ET.SubElement(description_item, "keys")
