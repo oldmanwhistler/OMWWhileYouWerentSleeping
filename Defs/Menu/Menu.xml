@@ -5,110 +5,1649 @@
     <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
     <label>While You Weren't Sleeping</label>
     <settings>
-      <li Class="XmlExtensions.Setting.Text">
-        <text>Choose each hediff's duration percentage independently. Values apply after restarting.</text>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
+        <text>Choose each hediff's duration percentage independently. Values apply after restarting this game.</text>
         <font>Small</font>
         <anchor>Left</anchor>
-      </li>
-      <li Class="XmlExtensions.Setting.Text">
-        <text>Biotech</text>
-        <font>Medium</font>
-        <anchor>Left</anchor>
-      </li>
+      </li>    
       <li Class="XmlExtensions.Setting.DropdownButton">
-        <key>RegenerationPercent</key><defaultValue>0.5</defaultValue><label>Regeneration coma</label>
+        <key>PsychicComaPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Psychic coma</label>
         <options>
-          <li><label>0%</label><value>0</value></li><li><label>5%</label><value>0.05</value></li><li><label>10%</label><value>0.1</value></li><li><label>15%</label><value>0.15</value></li><li><label>20%</label><value>0.2</value></li><li><label>25%</label><value>0.25</value></li><li><label>30%</label><value>0.3</value></li><li><label>35%</label><value>0.35</value></li><li><label>40%</label><value>0.4</value></li><li><label>45%</label><value>0.45</value></li><li><label>50%</label><value>0.5</value></li><li><label>55%</label><value>0.55</value></li><li><label>60%</label><value>0.6</value></li><li><label>65%</label><value>0.65</value></li><li><label>70%</label><value>0.7</value></li><li><label>75%</label><value>0.75</value></li><li><label>80%</label><value>0.8</value></li><li><label>85%</label><value>0.85</value></li><li><label>90%</label><value>0.9</value></li><li><label>95%</label><value>0.95</value></li><li><label>100%</label><value>1</value></li>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
         </options>
-      </li>
+      </li>    
       <li Class="XmlExtensions.Setting.Text">
-        <text>&lt;b&gt;Regeneration coma - {RegenerationTicks} ticks or {RegenerationDays} days&lt;/b&gt;
-Had this person not been genetically deathless, they would have already died from their health conditions. Instead, they have fallen into a regeneration coma, during which they will regenerate their body.</text>
+        <text>&lt;b&gt;Psychic coma - {PsychicComaTicks} ticks or {PsychicComaDays} days&lt;/b&gt;
+A form of benign coma during which the brain recovers from a psychic overload.        
+        </text>
         <keys>
-          <li>RegenerationTicks</li><li>RegenerationDays</li>
+          <li>PsychicComaTicks</li>
+          <li>PsychicComaDays</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
-      <li Class="XmlExtensions.Setting.DropdownButton">
-        <key>ScanningPercent</key><defaultValue>0.5</defaultValue><label>Scanning sickness</label>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
+        <text>Biotech</text>
+        <font>Medium</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>RegenerationPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Regeneration coma</label>
         <options>
-          <li><label>0%</label><value>0</value></li><li><label>5%</label><value>0.05</value></li><li><label>10%</label><value>0.1</value></li><li><label>15%</label><value>0.15</value></li><li><label>20%</label><value>0.2</value></li><li><label>25%</label><value>0.25</value></li><li><label>30%</label><value>0.3</value></li><li><label>35%</label><value>0.35</value></li><li><label>40%</label><value>0.4</value></li><li><label>45%</label><value>0.45</value></li><li><label>50%</label><value>0.5</value></li><li><label>55%</label><value>0.55</value></li><li><label>60%</label><value>0.6</value></li><li><label>65%</label><value>0.65</value></li><li><label>70%</label><value>0.7</value></li><li><label>75%</label><value>0.75</value></li><li><label>80%</label><value>0.8</value></li><li><label>85%</label><value>0.85</value></li><li><label>90%</label><value>0.9</value></li><li><label>95%</label><value>0.95</value></li><li><label>100%</label><value>1</value></li>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
         </options>
       </li>
-      <li Class="XmlExtensions.Setting.Text">
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
+        <text>&lt;b&gt;Regeneration coma - {RegenerationTicks} ticks or {RegenerationDays} days&lt;/b&gt;
+Had this person not been genetically deathless, they would have already died from their health conditions. Instead, they have fallen into a regeneration coma, during which they will regenerate their body.
+</text>
+        <keys>
+          <li>RegenerationTicks</li>
+          <li>RegenerationDays</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>ScanningPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Scanning sickness</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
         <text>&lt;b&gt;Scanning sickness - {ScanningDays} days&lt;/b&gt;
-This person was scanned by a softscanner to produce a mechanoid subcore. The high-energy scanning device has caused disturbances in their brain chemistry which will take time to resolve themselves. There won't be any long-term damage.</text>
+This person was scanned by a softscanner to produce a mechanoid subcore. The high-energy scanning device has caused disturbances in their brain chemistry which will take time to resolve themselves. There won't be any long-term damage.
+</text>
         <keys>
           <li>ScanningDays</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
-      <li Class="XmlExtensions.Setting.DropdownButton">
-        <key>GeneLossPercent</key><defaultValue>0.5</defaultValue><label>Gene loss shock</label>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>GeneLossPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Gene loss shock</label>
         <options>
-          <li><label>0%</label><value>0</value></li><li><label>5%</label><value>0.05</value></li><li><label>10%</label><value>0.1</value></li><li><label>15%</label><value>0.15</value></li><li><label>20%</label><value>0.2</value></li><li><label>25%</label><value>0.25</value></li><li><label>30%</label><value>0.3</value></li><li><label>35%</label><value>0.35</value></li><li><label>40%</label><value>0.4</value></li><li><label>45%</label><value>0.45</value></li><li><label>50%</label><value>0.5</value></li><li><label>55%</label><value>0.55</value></li><li><label>60%</label><value>0.6</value></li><li><label>65%</label><value>0.65</value></li><li><label>70%</label><value>0.7</value></li><li><label>75%</label><value>0.75</value></li><li><label>80%</label><value>0.8</value></li><li><label>85%</label><value>0.85</value></li><li><label>90%</label><value>0.9</value></li><li><label>95%</label><value>0.95</value></li><li><label>100%</label><value>1</value></li>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
         </options>
       </li>
-      <li Class="XmlExtensions.Setting.Text">
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
         <text>&lt;b&gt;Gene loss shock - {GeneLossTicks} ticks or {GeneLossDays} days&lt;/b&gt;
-This person's genes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.</text>
+This person's genes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.
+</text>
         <keys>
-          <li>GeneLossTicks</li><li>GeneLossDays</li>
+          <li>GeneLossTicks</li>
+          <li>GeneLossDays</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
-      <li Class="XmlExtensions.Setting.DropdownButton">
-        <key>GeneRegrowthPercent</key><defaultValue>0.5</defaultValue><label>Genes regrowing</label>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>GeneRegrowthPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Genes regrowing</label>
         <options>
-          <li><label>0%</label><value>0</value></li><li><label>5%</label><value>0.05</value></li><li><label>10%</label><value>0.1</value></li><li><label>15%</label><value>0.15</value></li><li><label>20%</label><value>0.2</value></li><li><label>25%</label><value>0.25</value></li><li><label>30%</label><value>0.3</value></li><li><label>35%</label><value>0.35</value></li><li><label>40%</label><value>0.4</value></li><li><label>45%</label><value>0.45</value></li><li><label>50%</label><value>0.5</value></li><li><label>55%</label><value>0.55</value></li><li><label>60%</label><value>0.6</value></li><li><label>65%</label><value>0.65</value></li><li><label>70%</label><value>0.7</value></li><li><label>75%</label><value>0.75</value></li><li><label>80%</label><value>0.8</value></li><li><label>85%</label><value>0.85</value></li><li><label>90%</label><value>0.9</value></li><li><label>95%</label><value>0.95</value></li><li><label>100%</label><value>1</value></li>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
         </options>
       </li>
-      <li Class="XmlExtensions.Setting.Text">
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
         <text>&lt;b&gt;Genes regrowing - {GeneRegrowMin}–{GeneRegrowMax} ticks or {GeneRegrowDaysMin}–{GeneRegrowDaysMax} days&lt;/b&gt;
-This person's genetic material is regrowing. This process doesn't have any direct health effects. However, extracting their genes while they are regrowing will kill them.</text>
+This person's genetic material is regrowing. This process doesn't have any direct health effects. However, extracting their genes while they are regrowing will kill them.
+</text>
         <keys>
-          <li>GeneRegrowMin</li><li>GeneRegrowMax</li>
-          <li>GeneRegrowDaysMin</li><li>GeneRegrowDaysMax</li>
+          <li>GeneRegrowMin</li>
+          <li>GeneRegrowMax</li>
+          <li>GeneRegrowDaysMin</li>
+          <li>GeneRegrowDaysMax</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
-      <li Class="XmlExtensions.Setting.DropdownButton">
-        <key>XenogermComaPercent</key><defaultValue>0.5</defaultValue><label>Xenogermination coma</label>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>XenogermComaPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Xenogermination coma</label>
         <options>
-          <li><label>0%</label><value>0</value></li><li><label>5%</label><value>0.05</value></li><li><label>10%</label><value>0.1</value></li><li><label>15%</label><value>0.15</value></li><li><label>20%</label><value>0.2</value></li><li><label>25%</label><value>0.25</value></li><li><label>30%</label><value>0.3</value></li><li><label>35%</label><value>0.35</value></li><li><label>40%</label><value>0.4</value></li><li><label>45%</label><value>0.45</value></li><li><label>50%</label><value>0.5</value></li><li><label>55%</label><value>0.55</value></li><li><label>60%</label><value>0.6</value></li><li><label>65%</label><value>0.65</value></li><li><label>70%</label><value>0.7</value></li><li><label>75%</label><value>0.75</value></li><li><label>80%</label><value>0.8</value></li><li><label>85%</label><value>0.85</value></li><li><label>90%</label><value>0.9</value></li><li><label>95%</label><value>0.95</value></li><li><label>100%</label><value>1</value></li>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
         </options>
       </li>
-      <li Class="XmlExtensions.Setting.Text">
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
         <text>&lt;b&gt;Xenogermination coma - {XenogermTicks} ticks or {XenogermDays} days&lt;/b&gt;
-A xenogerm was implanted in this person. The xenogerm needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the xenogerm keeps them in a coma. The duration can be reduced by better medical facilities and more skilled doctors.</text>
+A xenogerm was implanted in this person. The xenogerm needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the xenogerm keeps them in a coma. The duration can be reduced by better medical facilities and more skilled doctors.
+</text>
         <keys>
-          <li>XenogermTicks</li><li>XenogermDays</li>
+          <li>XenogermTicks</li>
+          <li>XenogermDays</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
-      <li Class="XmlExtensions.Setting.Text">
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
+        <text>Anomaly</text>
+        <font>Medium</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>BrainwipePercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Brainwipe coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
+        <text>&lt;b&gt;Brainwipe coma - {BrainwipeTicks}&lt;/b&gt;
+This person has had their memories erased. The violent nature of the process has put them into a coma.
+</text>
+        <keys>
+          <li>BrainwipeTicks</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>CubeComaPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Cube coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
+        <text>&lt;b&gt;Cube coma - {CubeComaTicks}&lt;/b&gt;
+This person was connected to a golden cube and then separated from it. Severing the link this way has put them in a coma.
+</text>
+        <keys>
+          <li>CubeComaTicks</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>DarkPsychicShockPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Dark psychic shock</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
+        <text>&lt;b&gt;Dark psychic shock - {DarkPsychicShockMin} / {DarkPsychicShockMax} ticks or {DarkPsychicShockDaysMin} / {DarkPsychicShockDaysMax} days&lt;/b&gt;
+Part of this person's neural pattern has been disrupted by a dark psychic power. The shock from this process has left them in a temporary coma.
+</text>
+        <keys>
+          <li>DarkPsychicShockMin</li>
+          <li>DarkPsychicShockMax</li>
+          <li>DarkPsychicShockDaysMin</li>
+          <li>DarkPsychicShockDaysMax</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>ResurrectionComaPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Resurrection coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
+        <text>&lt;b&gt;Resurrection coma - {ResurrectionComaMin} / {ResurrectionComaMax} ticks or {ResurrectionComaDaysMin} / {ResurrectionComaDaysMax} days&lt;/b&gt;
+A mixture of deadlife dust and advanced biochemicals course through this creature's veins.
+</text>
+        <keys>
+          <li>ResurrectionComaMin</li>
+          <li>ResurrectionComaMax</li>
+          <li>ResurrectionComaDaysMin</li>
+          <li>ResurrectionComaDaysMax</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>VoidShockPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Void shock</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
+        <text>&lt;b&gt;Void shock - {VoidShockTicks}&lt;/b&gt;
+This individual has witnessed the void. Their mind reels from the shock, overflowing with visions of infinite roiling, squirming, searing darkness stretching into the bottomless abyss from every surface and every screaming face.
+</text>
+        <keys>
+          <li>VoidShockTicks</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
+        <text>Anomaly</text>
+        <font>Medium</font>
+        <anchor>Left</anchor>
+      </li>      
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
+        <key>AG_EndoimplantPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Germline implantation coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
+        <text>&lt;b&gt;Germline implantation coma - {AG_EndoimplantTicks} ticks or {AG_EndoimplantDays} days&lt;/b&gt;
+        
+        <keys>
+          <li>AG_EndoimplantTicks</li>
+          <li>AG_EndoimplantDays</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
+        <key>AG_GeneRemovalPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Gene removal coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
+        <text>&lt;b&gt;Gene removal coma - {AG_GeneRemovalTicks} ticks or {AG_GeneRemovalDays} days&lt;/b&gt;
+        </text>
+        <keys>
+          <li>AG_GeneRemovalTicks</li>
+          <li>AG_GeneRemovalDays</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
+        <key>AG_XenogermComaPercent</key>
+        <defaultValue>0.5</defaultValue>
+        <label>Forced xenogermination coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
+        <text>&lt;b&gt;Forced xenogermination coma - {AG_XenogermComaTicks} ticks or {AG_XenogermComaDays} days&lt;/b&gt;
+        </text>
+        <keys>
+          <li>AG_XenogermComaTicks</li>
+          <li>AG_XenogermComaDays</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
         <text>Restart the game so changes can apply.</text>
         <font>Medium</font>
         <anchor>Middle</anchor>
-      </li>
+      </li>      
     </settings>
     <onFrameActions>
-      <li Class="XmlExtensions.Action.SetSetting"><key>RegenerationTicks</key><value>420000</value><value2>RegenerationPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>RegenerationDays</key><value>7</value><value2>RegenerationPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>ScanningDays</key><value>4</value><value2>ScanningPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>GeneLossTicks</key><value>120000</value><value2>GeneLossPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>GeneLossDays</key><value>2</value><value2>GeneLossPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>GeneRegrowMin</key><value>6000000</value><value2>GeneRegrowthPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>GeneRegrowMax</key><value>8400000</value><value2>GeneRegrowthPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>GeneRegrowDaysMin</key><value>100</value><value2>GeneRegrowthPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>GeneRegrowDaysMax</key><value>140</value><value2>GeneRegrowthPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>XenogermTicks</key><value>120000</value><value2>XenogermComaPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
-      <li Class="XmlExtensions.Action.SetSetting"><key>XenogermDays</key><value>2</value><value2>XenogermComaPercent</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>RegenerationTicks</key>
+        <value>420000</value>
+        <value2>RegenerationPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>RegenerationDays</key>
+        <value>7</value>
+        <value2>RegenerationPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>ScanningDays</key>
+        <value>4</value>
+        <value2>ScanningPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>GeneLossTicks</key>
+        <value>120000</value>
+        <value2>GeneLossPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>GeneLossDays</key>
+        <value>2</value>
+        <value2>GeneLossPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>GeneRegrowMin</key>
+        <value>6000000</value>
+        <value2>GeneRegrowthPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>GeneRegrowMax</key>
+        <value>8400000</value>
+        <value2>GeneRegrowthPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>GeneRegrowDaysMin</key>
+        <value>100</value>
+        <value2>GeneRegrowthPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>GeneRegrowDaysMax</key>
+        <value>140</value>
+        <value2>GeneRegrowthPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>XenogermTicks</key>
+        <value>120000</value>
+        <value2>XenogermComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>XenogermDays</key>
+        <value>2</value>
+        <value2>XenogermComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>PsychicComaTicks</key>
+        <value>7500</value>
+        <value2>PsychicComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>PsychicComaDays</key>
+        <value>0.125</value>
+        <value2>PsychicComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>DarkPsychicShockMin</key>
+        <value>60000</value>
+        <value2>DarkPsychicShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>DarkPsychicShockMax</key>
+        <value>120000</value>
+        <value2>DarkPsychicShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>DarkPsychicShockDaysMin</key>
+        <value>1</value>
+        <value2>DarkPsychicShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>DarkPsychicShockDaysMax</key>
+        <value>2</value>
+        <value2>DarkPsychicShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>ResurrectionComaMin</key>
+        <value>10000</value>
+        <value2>ResurrectionComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>ResurrectionComaMax</key>
+        <value>15000</value>
+        <value2>ResurrectionComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>ResurrectionComaDaysMin</key>
+        <value>0.1666667</value>
+        <value2>ResurrectionComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>ResurrectionComaDaysMax</key>
+        <value>0.25</value>
+        <value2>ResurrectionComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>AG_EndoimplantTicks</key>
+        <value>240000</value>
+        <value2>AG_EndoimplantPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>AG_EndoimplantDays</key>
+        <value>4</value>
+        <value2>AG_EndoimplantPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>AG_GeneRemovalTicks</key>
+        <value>180000</value>
+        <value2>AG_GeneRemovalPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>AG_GeneRemovalDays</key>
+        <value>3</value>
+        <value2>AG_GeneRemovalPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>AG_XenogermComaTicks</key>
+        <value>240000</value>
+        <value2>AG_XenogermComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>AG_XenogermComaDays</key>
+        <value>4</value>
+        <value2>AG_XenogermComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
     </onFrameActions>
   </XmlExtensions.SettingsMenuDef>
 </Defs>
