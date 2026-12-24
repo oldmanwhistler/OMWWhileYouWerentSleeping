@@ -51,6 +51,8 @@ Merry Christmas, Happy Holidays and I hope you find some archite capsules under 
 - VRE - Lycanthrope
   - Endogene Loss Shock
   - Endogermination Coma
+- Resplice - Core
+  - Infusion Coma
 
 ## Recommended Mods
 
