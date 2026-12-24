@@ -3,7 +3,10 @@
   <name>[OMW] While You Weren't Sleeping</name>
   <packageId>oldmanwhistler.WhileYouWerentSleeping</packageId>
   <author>oldmanwhistler</author>
-  <description>FIXME
+  <description>
+Reduce or increase the duration of comas and other long negative statuses from 0% to 1000%. Supports comas from Anomaly, Biotech, Alpha Genes, Outland Genetics and VRE Lycanthrope.
+
+Individual settings per status so the player as full control for scaling game balance and deciding what is an annoyance to remove.
 </description>
   <supportedVersions>
     <li>1.7</li>    
