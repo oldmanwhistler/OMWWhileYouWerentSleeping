@@ -125,7 +125,7 @@
       <defaultValue>0.5</defaultValue>
       <apply>
         <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="CubeComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+          <xpath>/Defs/HediffDef[defName="CubeComa"]/comps/li[@Class="HediffCompProperties_DisappearsDisableable"]/disappearsAfterTicks</xpath>
           <value>{CubeComaPercent}</value>
           <operation>*</operation>
         </Operation>
@@ -176,7 +176,7 @@
       <defaultValue>0.5</defaultValue>
       <apply>
         <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="VoidShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+          <xpath>/Defs/HediffDef[defName="VoidShock"]/comps/li[@Class="HediffCompProperties_DisappearsDisableable"]/disappearsAfterTicks</xpath>
           <value>{VoidShockPercent}</value>
           <operation>*</operation>
         </Operation>
