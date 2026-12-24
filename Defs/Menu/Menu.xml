@@ -13,7 +13,7 @@
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton">
         <key>PsychicComaPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Psychic coma</label>
         <options>
           <li>
@@ -123,7 +123,7 @@ A form of benign coma during which the brain recovers from a psychic overload.
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
         <key>RegenerationPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Regeneration coma</label>
         <options>
           <li>
@@ -227,7 +227,7 @@ Had this person not been genetically deathless, they would have already died fro
               </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
         <key>ScanningPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Scanning sickness</label>
         <options>
           <li>
@@ -331,7 +331,7 @@ This person was scanned by a softscanner to produce a mechanoid subcore. The hig
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
         <key>GeneLossPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Gene loss shock</label>
         <options>
           <li>
@@ -435,7 +435,7 @@ This person's genes were recently removed or expelled. This has destabilized the
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
         <key>GeneRegrowthPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Genes regrowing</label>
         <options>
           <li>
@@ -542,7 +542,7 @@ This person's genetic material is regrowing. This process doesn't have any direc
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
         <key>XenogermComaPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Xenogermination coma</label>
         <options>
           <li>
@@ -653,7 +653,7 @@ The duration of this coma can be reduced by implanting a xenogerm with better me
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>BrainwipePercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Brainwipe coma</label>
         <options>
           <li>
@@ -757,7 +757,7 @@ This person has had their memories erased. The violent nature of the process has
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>CubeComaPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Cube coma</label>
         <options>
           <li>
@@ -861,7 +861,7 @@ This person was connected to a golden cube and then separated from it. Severing 
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>DarkPsychicShockPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Dark psychic shock</label>
         <options>
           <li>
@@ -968,7 +968,7 @@ Part of this person's neural pattern has been disrupted by a dark psychic power.
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>ResurrectionComaPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Resurrection coma</label>
         <options>
           <li>
@@ -1075,7 +1075,7 @@ A mixture of deadlife dust and advanced biochemicals course through this creatur
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>VoidShockPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Void shock</label>
         <options>
           <li>
@@ -1184,7 +1184,7 @@ This individual has witnessed the void. Their mind reels from the shock, overflo
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
         <key>AG_EndoimplantPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Germline implantation coma</label>
         <options>
           <li>
@@ -1288,7 +1288,7 @@ An new germline was implanted in this person by force. This will keep them in a 
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
         <key>AG_GeneRemovalPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Gene tampering coma</label>
         <options>
           <li>
@@ -1392,7 +1392,7 @@ The genes of this person were artificailly tampered with. This is greatly taxing
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
         <key>AG_XenogermComaPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Forceful implantation coma</label>
         <options>
           <li>
@@ -1502,7 +1502,7 @@ A xenogerm was implanted in this person by force. This will keep them in a coma 
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="vanillaracesexpanded.lycanthrope">
         <key>VRE_EndogerminationPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Endogermination coma</label>
         <options>
           <li>
@@ -1608,7 +1608,7 @@ The duration of this coma can be reduced by implanting a germline with better me
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="vanillaracesexpanded.lycanthrope">
         <key>VRE_EndogermLossPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Endogene loss shock</label>
         <options>
           <li>
@@ -1718,7 +1718,7 @@ This person's endogenes were recently removed or expelled. This has destabilized
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Neronix17.Outland.Genetics">
         <key>Outland_EndogerminationPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Endogermination coma</label>
         <options>
           <li>
@@ -1824,7 +1824,7 @@ The duration of this coma can be reduced by implanting a endogerm with better me
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Neronix17.Outland.Genetics">
         <key>Outland_EndogermLossPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Endogene loss shock</label>
         <options>
           <li>
@@ -1928,7 +1928,7 @@ This person's genes were recently removed or expelled. This has destabilized the
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Neronix17.Outland.Genetics">
         <key>Outland_EndogermReplicatingPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Endogenes regrowing</label>
         <options>
           <li>
@@ -2045,7 +2045,7 @@ This person's genetic material is regrowing. This process doesn't have any direc
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="ReSplice.XOTR.Core">
         <key>RS_InfusionComaPercent</key>
-        <defaultValue>0.5</defaultValue>
+        <defaultValue>1</defaultValue>
         <label>Infusion coma</label>
         <options>
           <li>

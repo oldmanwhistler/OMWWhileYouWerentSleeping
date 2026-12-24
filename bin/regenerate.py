@@ -100,6 +100,10 @@ def percent_settings(patch_root: ET.Element, definitions: dict) -> dict[str, str
         if setting.get("Class") != "XmlExtensions.UseSetting":
             continue
         key = required_text(setting, "key")
+        default_value = setting.find("defaultValue")
+        if default_value is None:
+            raise ValueError(f"Missing defaultValue for setting {key!r}")
+        default_value.text = "1"
         apply = setting.find("apply")
         xpath = None if apply is None else apply.find(".//xpath")
         if xpath is None or xpath.text is None:
@@ -292,6 +296,11 @@ def update_menu(menu_root: ET.Element, settings: dict, definitions: dict) -> Non
             raise ValueError(f"No patch mapping for menu setting {key!r}")
         seen.add(def_name)
         definition = definitions[def_name]
+
+        default_value = item.find("defaultValue")
+        if default_value is None:
+            raise ValueError(f"Missing defaultValue for menu setting {key!r}")
+        default_value.text = "1"
 
         label = item.find("label")
         if label is not None:
