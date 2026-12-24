@@ -76,7 +76,7 @@ After I do another genetic war crimes playthrough I'll put some stuff here.
 ## Links
 
 - [Changelog](https://github.com/oldmanwhistler/OMWWhileYouWerentSleeping/blob/main/Docs/CHANGELOG.md)
-- [Steam](FIXME)
+- [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862481368)
 - [GitHub](https://github.com/oldmanwhistler/OMWWhileYouWerentSleeping)
 - [AI Disclosure](https://github.com/oldmanwhistler/OMWWhileYouWerentSleeping/blob/main/Docs/AI.md)
 - [MIT License](https://github.com/oldmanwhistler/OMWWhileYouWerentSleeping/blob/main/LICENSE)
