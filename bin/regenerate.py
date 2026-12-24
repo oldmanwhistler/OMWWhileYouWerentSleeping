@@ -187,15 +187,16 @@ def build_patch(definitions: dict[str, dict[str, object]]) -> ET.Element:
                 fill_use_setting(use_setting, def_name, definition)
                 continue
 
-            find_mod = ET.SubElement(
+            conditional = ET.SubElement(
                 patch,
                 "Operation",
-                {"Class": "PatchOperationFindMod"},
+                {"Class": "PatchOperationConditional"},
             )
-            mods = ET.SubElement(find_mod, "mods")
-            ET.SubElement(mods, "li").text = mod_id
+            ET.SubElement(conditional, "xpath").text = (
+                f'/Defs/HediffDef[defName="{def_name}"]'
+            )
             match = ET.SubElement(
-                find_mod,
+                conditional,
                 "match",
                 {"Class": "XmlExtensions.UseSetting"},
             )
