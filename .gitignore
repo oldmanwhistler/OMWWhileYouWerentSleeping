@@ -1,0 +1,7 @@
+/.atlas
+/ArtSources
+1.*/Assemblies/**
+/Assemblies/**
+/Source/obj/**
+README.md.bbcode
+*.dds.zstd

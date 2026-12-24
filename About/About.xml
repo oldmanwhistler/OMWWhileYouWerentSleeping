@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModMetaData>
+  <name>[OMW] While You Weren't Sleeping</name>
+  <packageId>oldmanwhistler.WhileYouWerentSleeping</packageId>
+  <author>oldmanwhistler</author>
+  <description>FIXME
+</description>
+  <supportedVersions>
+    <li>1.7</li>    
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>imranfish.xmlextensions</packageId>
+      <displayName>XML Extensions</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2574315206</steamWorkshopUrl>
+    </li>
+  </modDependencies>  
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+	  <li>Ludeon.RimWorld.Biotech</li>
+	  <li>imranfish.xmlextensions</li>
+  </loadAfter>  
+</ModMetaData>

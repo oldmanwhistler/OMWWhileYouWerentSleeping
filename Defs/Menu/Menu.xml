@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <XmlExtensions.SettingsMenuDef>
+    <defName>WhileYouWerentSleeping</defName>
+    <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+    <label>While You Weren't Sleeping</label>
+    <settings>
+      <li Class="XmlExtensions.Setting.Text">
+        <text>Select a duration preset. Changes apply after restarting.</text>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.RadioButtons">
+        <key>DurationPreset</key>
+        <style>RadioButton</style>
+        <buttons>
+          <li><label>Default value</label><value>1</value></li>
+          <li><label>80%</label><value>0.8</value></li>
+          <li><label>50%</label><value>0.5</value></li>
+          <li><label>20%</label><value>0.2</value></li>
+          <li><label>0%</label><value>0</value></li>
+        </buttons>
+      </li>
+      <li Class="XmlExtensions.Setting.Text">
+        <text>&lt;b&gt;regeneration coma - {RegenerationTicks} ticks or {RegenerationDays} days&lt;/b&gt;
+Had this person not been genetically deathless, they would have already died from their health conditions. Instead, they have fallen into a regeneration coma, during which they will regenerate their body.
+────────────────────────────────────────────────
+&lt;b&gt;Scanning sickness - {ScanningDays} days&lt;/b&gt;
+This person was scanned by a softscanner to produce a mechanoid subcore. The high-energy scanning device has caused disturbances in their brain chemistry which will take time to resolve themselves. There won't be any long-term damage.
+────────────────────────────────────────────────
+&lt;b&gt;Gene loss shock - {GeneLossTicks} ticks or {GeneLossDays} days&lt;/b&gt;
+This person's genes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.
+────────────────────────────────────────────────
+&lt;b&gt;Genes regrowing - {GeneRegrowMin}–{GeneRegrowMax} ticks or {GeneRegrowDaysMin}–{GeneRegrowDaysMax} days&lt;/b&gt;
+This person's genetic material is regrowing. This process doesn't have any direct health effects. However, extracting their genes while they are regrowing will kill them.
+────────────────────────────────────────────────
+&lt;b&gt;Xenogermination coma - {XenogermTicks} ticks or {XenogermDays} days&lt;/b&gt;
+A xenogerm was implanted in this person. The xenogerm needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the xenogerm keeps them in a coma. The duration can be reduced by better medical facilities and more skilled doctors.
+────────────────────────────────────────────────</text>
+        <keys>
+          <li>RegenerationTicks</li><li>RegenerationDays</li><li>ScanningDays</li>
+          <li>GeneLossTicks</li><li>GeneLossDays</li><li>GeneRegrowMin</li><li>GeneRegrowMax</li>
+          <li>GeneRegrowDaysMin</li><li>GeneRegrowDaysMax</li><li>XenogermTicks</li><li>XenogermDays</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.Text">
+        <text>Restart the game so changes can apply.</text>
+        <font>Medium</font>
+        <anchor>Middle</anchor>
+      </li>
+    </settings>
+    <onFrameActions>
+      <li Class="XmlExtensions.Action.SetSetting"><key>RegenerationTicks</key><value>420000</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>RegenerationDays</key><value>7</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>ScanningDays</key><value>4</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>GeneLossTicks</key><value>120000</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>GeneLossDays</key><value>2</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>GeneRegrowMin</key><value>6000000</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>GeneRegrowMax</key><value>8400000</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>GeneRegrowDaysMin</key><value>100</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>GeneRegrowDaysMax</key><value>140</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>XenogermTicks</key><value>120000</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+      <li Class="XmlExtensions.Action.SetSetting"><key>XenogermDays</key><value>2</value><value2>DurationPreset</value2><isKey2>true</isKey2><operation>*</operation></li>
+    </onFrameActions>
+  </XmlExtensions.SettingsMenuDef>
+</Defs>
