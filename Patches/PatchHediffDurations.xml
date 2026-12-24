@@ -12,19 +12,18 @@
       </Operation>
     </apply>
   </Operation>
-
   <Operation Class="PatchOperationFindMod">
     <mods>
       <li>Ludeon.RimWorld.Biotech</li>
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>RegenerationPercent</key>
+      <key>RegenerationComaPercent</key>
       <defaultValue>1</defaultValue>
       <apply>
         <Operation Class="XmlExtensions.PatchOperationMath">
           <xpath>/Defs/HediffDef[defName="RegenerationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{RegenerationPercent}</value>
+          <value>{RegenerationComaPercent}</value>
           <operation>*</operation>
         </Operation>
       </apply>
@@ -36,12 +35,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>ScanningPercent</key>
+      <key>ScanningSicknessPercent</key>
       <defaultValue>1</defaultValue>
       <apply>
         <Operation Class="XmlExtensions.PatchOperationMath">
           <xpath>/Defs/HediffDef[defName="ScanningSickness"]/initialSeverity</xpath>
-          <value>{ScanningPercent}</value>
+          <value>{ScanningSicknessPercent}</value>
           <operation>*</operation>
         </Operation>
       </apply>
@@ -53,12 +52,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>GeneLossPercent</key>
+      <key>XenogermLossShockPercent</key>
       <defaultValue>1</defaultValue>
       <apply>
         <Operation Class="XmlExtensions.PatchOperationMath">
           <xpath>/Defs/HediffDef[defName="XenogermLossShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{GeneLossPercent}</value>
+          <value>{XenogermLossShockPercent}</value>
           <operation>*</operation>
         </Operation>
       </apply>
@@ -70,12 +69,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>GeneRegrowthPercent</key>
+      <key>XenogermReplicatingPercent</key>
       <defaultValue>1</defaultValue>
       <apply>
         <Operation Class="XmlExtensions.PatchOperationMath">
           <xpath>/Defs/HediffDef[defName="XenogermReplicating"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{GeneRegrowthPercent}</value>
+          <value>{XenogermReplicatingPercent}</value>
           <operation>*</operation>
         </Operation>
       </apply>
@@ -87,46 +86,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>XenogermComaPercent</key>
+      <key>XenogerminationComaPercent</key>
       <defaultValue>1</defaultValue>
       <apply>
         <Operation Class="XmlExtensions.PatchOperationMath">
           <xpath>/Defs/HediffDef[defName="XenogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{XenogermComaPercent}</value>
-          <operation>*</operation>
-        </Operation>
-      </apply>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>Ludeon.RimWorld.Anomaly</li>
-    </mods>
-    <match Class="XmlExtensions.UseSetting">
-      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>BrainwipePercent</key>
-      <defaultValue>1</defaultValue>
-      <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="BrainwipeComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{BrainwipePercent}</value>
-          <operation>*</operation>
-        </Operation>
-      </apply>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>Ludeon.RimWorld.Anomaly</li>
-    </mods>
-    <match Class="XmlExtensions.UseSetting">
-      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>CubeComaPercent</key>
-      <defaultValue>1</defaultValue>
-      <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="CubeComa"]/comps/li[@Class="HediffCompProperties_DisappearsDisableable"]/disappearsAfterTicks</xpath>
-          <value>{CubeComaPercent}</value>
+          <value>{XenogerminationComaPercent}</value>
           <operation>*</operation>
         </Operation>
       </apply>
@@ -168,135 +133,16 @@
   </Operation>
   <Operation Class="PatchOperationFindMod">
     <mods>
-      <li>Ludeon.RimWorld.Anomaly</li>
-    </mods>
-    <match Class="XmlExtensions.UseSetting">
-      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>VoidShockPercent</key>
-      <defaultValue>1</defaultValue>
-      <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="VoidShock"]/comps/li[@Class="HediffCompProperties_DisappearsDisableable"]/disappearsAfterTicks</xpath>
-          <value>{VoidShockPercent}</value>
-          <operation>*</operation>
-        </Operation>
-      </apply>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>sarg.alphagenes</li>
-    </mods>
-    <match Class="XmlExtensions.UseSetting">
-      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>AG_EndoimplantPercent</key>
-      <defaultValue>1</defaultValue>
-      <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="AG_EndoimplantationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{AG_EndoimplantPercent}</value>
-          <operation>*</operation>
-        </Operation>
-      </apply>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>sarg.alphagenes</li>
-    </mods>
-    <match Class="XmlExtensions.UseSetting">
-      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>AG_GeneRemovalPercent</key>
-      <defaultValue>1</defaultValue>
-      <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="AG_GeneRemovalComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{AG_GeneRemovalPercent}</value>
-          <operation>*</operation>
-        </Operation>
-      </apply>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>sarg.alphagenes</li>
-    </mods>
-    <match Class="XmlExtensions.UseSetting">
-      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>AG_XenogermComaPercent</key>
-      <defaultValue>1</defaultValue>
-      <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="AG_XenogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{AG_XenogermComaPercent}</value>
-          <operation>*</operation>
-        </Operation>
-      </apply>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>vanillaracesexpanded.lycanthrope</li>
-    </mods>
-    <match Class="XmlExtensions.UseSetting">
-      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>VRE_EndogerminationPercent</key>
-      <defaultValue>1</defaultValue>
-      <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="VRE_EndogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{VRE_EndogerminationPercent}</value>
-          <operation>*</operation>
-        </Operation>
-      </apply>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>vanillaracesexpanded.lycanthrope</li>
-    </mods>
-    <match Class="XmlExtensions.UseSetting">
-      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>VRE_EndogermLossPercent</key>
-      <defaultValue>1</defaultValue>
-      <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="VRE_EndogermLossShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{VRE_EndogermLossPercent}</value>
-          <operation>*</operation>
-        </Operation>
-      </apply>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
       <li>Neronix17.Outland.Genetics</li>
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>Outland_EndogerminationPercent</key>
-      <defaultValue>1</defaultValue>
-      <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
-          <xpath>/Defs/HediffDef[defName="Outland_EndogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{Outland_EndogerminationPercent}</value>
-          <operation>*</operation>
-        </Operation>
-      </apply>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>Neronix17.Outland.Genetics</li>
-    </mods>
-    <match Class="XmlExtensions.UseSetting">
-      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>Outland_EndogermLossPercent</key>
+      <key>Outland_EndogermLossShockPercent</key>
       <defaultValue>1</defaultValue>
       <apply>
         <Operation Class="XmlExtensions.PatchOperationMath">
           <xpath>/Defs/HediffDef[defName="Outland_EndogermLossShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{Outland_EndogermLossPercent}</value>
+          <value>{Outland_EndogermLossShockPercent}</value>
           <operation>*</operation>
         </Operation>
       </apply>
@@ -321,6 +167,23 @@
   </Operation>
   <Operation Class="PatchOperationFindMod">
     <mods>
+      <li>Neronix17.Outland.Genetics</li>
+    </mods>
+    <match Class="XmlExtensions.UseSetting">
+      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+      <key>Outland_EndogerminationComaPercent</key>
+      <defaultValue>1</defaultValue>
+      <apply>
+        <Operation Class="XmlExtensions.PatchOperationMath">
+          <xpath>/Defs/HediffDef[defName="Outland_EndogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+          <value>{Outland_EndogerminationComaPercent}</value>
+          <operation>*</operation>
+        </Operation>
+      </apply>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
       <li>ReSplice.XOTR.Core</li>
     </mods>
     <match Class="XmlExtensions.UseSetting">
@@ -331,6 +194,91 @@
         <Operation Class="XmlExtensions.PatchOperationMath">
           <xpath>/Defs/HediffDef[defName="RS_InfusionComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
           <value>{RS_InfusionComaPercent}</value>
+          <operation>*</operation>
+        </Operation>
+      </apply>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>sarg.alphagenes</li>
+    </mods>
+    <match Class="XmlExtensions.UseSetting">
+      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+      <key>AG_EndoimplantationComaPercent</key>
+      <defaultValue>1</defaultValue>
+      <apply>
+        <Operation Class="XmlExtensions.PatchOperationMath">
+          <xpath>/Defs/HediffDef[defName="AG_EndoimplantationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+          <value>{AG_EndoimplantationComaPercent}</value>
+          <operation>*</operation>
+        </Operation>
+      </apply>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>sarg.alphagenes</li>
+    </mods>
+    <match Class="XmlExtensions.UseSetting">
+      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+      <key>AG_GeneRemovalComaPercent</key>
+      <defaultValue>1</defaultValue>
+      <apply>
+        <Operation Class="XmlExtensions.PatchOperationMath">
+          <xpath>/Defs/HediffDef[defName="AG_GeneRemovalComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+          <value>{AG_GeneRemovalComaPercent}</value>
+          <operation>*</operation>
+        </Operation>
+      </apply>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>sarg.alphagenes</li>
+    </mods>
+    <match Class="XmlExtensions.UseSetting">
+      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+      <key>AG_XenogerminationComaPercent</key>
+      <defaultValue>1</defaultValue>
+      <apply>
+        <Operation Class="XmlExtensions.PatchOperationMath">
+          <xpath>/Defs/HediffDef[defName="AG_XenogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+          <value>{AG_XenogerminationComaPercent}</value>
+          <operation>*</operation>
+        </Operation>
+      </apply>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>vanillaracesexpanded.lycanthrope</li>
+    </mods>
+    <match Class="XmlExtensions.UseSetting">
+      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+      <key>VRE_EndogermLossShockPercent</key>
+      <defaultValue>1</defaultValue>
+      <apply>
+        <Operation Class="XmlExtensions.PatchOperationMath">
+          <xpath>/Defs/HediffDef[defName="VRE_EndogermLossShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+          <value>{VRE_EndogermLossShockPercent}</value>
+          <operation>*</operation>
+        </Operation>
+      </apply>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>vanillaracesexpanded.lycanthrope</li>
+    </mods>
+    <match Class="XmlExtensions.UseSetting">
+      <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+      <key>VRE_EndogerminationComaPercent</key>
+      <defaultValue>1</defaultValue>
+      <apply>
+        <Operation Class="XmlExtensions.PatchOperationMath">
+          <xpath>/Defs/HediffDef[defName="VRE_EndogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+          <value>{VRE_EndogerminationComaPercent}</value>
           <operation>*</operation>
         </Operation>
       </apply>

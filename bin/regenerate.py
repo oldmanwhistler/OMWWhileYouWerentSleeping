@@ -10,13 +10,28 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-REFERENCES = ROOT / "Hediffs"
+REFERENCES = ROOT / ".." / "OMWWhileYouWerentSleepingTests" / "Hediffs"
 PATCH_FILE = ROOT / "Patches" / "PatchHediffDurations.xml"
 MENU_FILE = ROOT / "Defs" / "Menu" / "Menu.xml"
+TEST_LIST_FILE = ROOT / ".." / "OMWWhileYouWerentSleepingTests" / "Defs" / "TestHediffs.xml"
 SETTING_CLASS = "XmlExtensions.Setting.Text"
 DROPDOWN_CLASS = "XmlExtensions.Setting.DropdownButton"
 TICKS_PER_DAY = 60_000
 TICKS_PER_HOUR = 2_500
+OUR_MOD_ID = "oldmanwhistler.WhileYouWerentSleeping"
+MOD_ORDER = (
+    "Ludeon.RimWorld.Core",
+    "Ludeon.RimWorld.Biotech",
+    "Ludeon.RimWorld.Anomaly",
+)
+MOD_LABELS = {
+    "Ludeon.RimWorld.Biotech": "Biotech",
+    "Ludeon.RimWorld.Anomaly": "Anomaly",
+    "sarg.alphagenes": "Alpha Genes",
+    "vanillaracesexpanded.lycanthrope": "Vanilla Races Expanded - Lycanthrope",
+    "Neronix17.Outland.Genetics": "Outland Genetics",
+    "ReSplice.XOTR.Core": "ReSplice Core",
+}
 
 
 def required_text(element: ET.Element, path: str) -> str:
@@ -94,40 +109,93 @@ def read_references() -> dict[str, dict[str, object]]:
     return definitions
 
 
-def percent_settings(patch_root: ET.Element, definitions: dict) -> dict[str, str]:
-    settings = {}
-    for setting in patch_root.iter():
-        if setting.get("Class") != "XmlExtensions.UseSetting":
-            continue
-        key = required_text(setting, "key")
-        default_value = setting.find("defaultValue")
-        if default_value is None:
-            raise ValueError(f"Missing defaultValue for setting {key!r}")
-        default_value.text = "1"
-        apply = setting.find("apply")
-        xpath = None if apply is None else apply.find(".//xpath")
-        if xpath is None or xpath.text is None:
-            raise ValueError(f"Missing xpath for setting {key!r}")
-        match = re.search(r'HediffDef\[defName="([^"]+)"\]', xpath.text)
-        if match is None:
-            raise ValueError(f"Cannot identify hediff for setting {key!r}")
-        def_name = match.group(1)
-        if def_name not in definitions:
-            raise ValueError(f"Patch references unknown hediff {def_name!r}")
+def ordered_mod_ids(mod_ids: set[str]) -> list[str]:
+    ludeon_ids = [mod_id for mod_id in MOD_ORDER if mod_id in mod_ids]
+    other_ids = sorted(mod_id for mod_id in mod_ids if mod_id not in MOD_ORDER)
+    return ludeon_ids + other_ids
 
-        reference = definitions[def_name]
-        if reference["target"] == "comps":
-            target = (
-                f'/comps/li[@Class="{reference["component_class"]}"]'
-                "/disappearsAfterTicks"
+
+def setting_key(def_name: str) -> str:
+    return f"{def_name}Percent"
+
+
+def duration_action_keys(def_name: str, count: int) -> dict[str, list[str]]:
+    if count == 1:
+        return {
+            "ticks": [f"{def_name}Ticks"],
+            "days": [f"{def_name}Days"],
+            "hours": [f"{def_name}Hours"],
+        }
+    if count == 2:
+        return {
+            "ticks": [f"{def_name}Min", f"{def_name}Max"],
+            "days": [f"{def_name}DaysMin", f"{def_name}DaysMax"],
+            "hours": [f"{def_name}HoursMin", f"{def_name}HoursMax"],
+        }
+    raise ValueError(f"Unsupported duration value count: {count}")
+
+
+def fill_use_setting(
+    use_setting: ET.Element,
+    def_name: str,
+    definition: dict[str, object],
+) -> None:
+    key = setting_key(def_name)
+    ET.SubElement(use_setting, "modId").text = OUR_MOD_ID
+    ET.SubElement(use_setting, "key").text = key
+    ET.SubElement(use_setting, "defaultValue").text = "1"
+    apply = ET.SubElement(use_setting, "apply")
+    operation = ET.SubElement(
+        apply,
+        "Operation",
+        {"Class": "XmlExtensions.PatchOperationMath"},
+    )
+    if definition["target"] == "comps":
+        target = (
+            f'/comps/li[@Class="{definition["component_class"]}"]'
+            "/disappearsAfterTicks"
+        )
+    else:
+        target = "/initialSeverity"
+    ET.SubElement(operation, "xpath").text = (
+        f'/Defs/HediffDef[defName="{def_name}"]{target}'
+    )
+    ET.SubElement(operation, "value").text = f"{{{key}}}"
+    ET.SubElement(operation, "operation").text = "*"
+
+
+def build_patch(definitions: dict[str, dict[str, object]]) -> ET.Element:
+    patch = ET.Element("Patch")
+    defs_by_mod = {}
+    for def_name, definition in definitions.items():
+        defs_by_mod.setdefault(definition["mod_id"], []).append(def_name)
+
+    for mod_id in ordered_mod_ids(set(defs_by_mod)):
+        for def_name in sorted(defs_by_mod[mod_id]):
+            definition = definitions[def_name]
+            if mod_id == "Ludeon.RimWorld.Core":
+                use_setting = ET.SubElement(
+                    patch,
+                    "Operation",
+                    {"Class": "XmlExtensions.UseSetting"},
+                )
+                fill_use_setting(use_setting, def_name, definition)
+                continue
+
+            find_mod = ET.SubElement(
+                patch,
+                "Operation",
+                {"Class": "PatchOperationFindMod"},
             )
-        else:
-            target = "/initialSeverity"
-        xpath.text = f'/Defs/HediffDef[defName="{def_name}"]{target}'
-        if key in settings:
-            raise ValueError(f"Duplicate percent setting {key!r}")
-        settings[key] = def_name
-    return settings
+            mods = ET.SubElement(find_mod, "mods")
+            ET.SubElement(mods, "li").text = mod_id
+            match = ET.SubElement(
+                find_mod,
+                "match",
+                {"Class": "XmlExtensions.UseSetting"},
+            )
+            fill_use_setting(match, def_name, definition)
+    return patch
 
 
 def classify_time_key(key: str) -> tuple[str, int] | None:
@@ -165,33 +233,6 @@ def action_value(key: str, values: list[int]) -> str:
     return format(value, ".7g")
 
 
-def companion_key(
-    key: str,
-    source_unit: str,
-    target_unit: str,
-    index: int,
-    count: int,
-) -> str:
-    if count == 1:
-        source_suffix = source_unit.capitalize()
-        target_suffix = target_unit.capitalize()
-    else:
-        suffixes = {
-            "ticks": ("TicksMin", "TicksMax", "Min", "Max"),
-            "days": ("DaysMin", "DaysMax"),
-            "hours": ("HoursMin", "HoursMax"),
-        }[source_unit]
-        source_suffix = next((suffix for suffix in suffixes if key.endswith(suffix)), "")
-        if not source_suffix:
-            raise ValueError(f"Cannot derive companion duration key from {key!r}")
-        target_suffix = {
-            "ticks": ("Min", "Max"),
-            "days": ("DaysMin", "DaysMax"),
-            "hours": ("HoursMin", "HoursMax"),
-        }[target_unit][index]
-    return key[: -len(source_suffix)] + target_suffix
-
-
 def make_action(key: str, value: str, percent_key: str, mod_id: str) -> ET.Element:
     attributes = {"Class": "XmlExtensions.Action.SetSetting"}
     if mod_id != "Ludeon.RimWorld.Core":
@@ -211,69 +252,6 @@ def make_action(key: str, value: str, percent_key: str, mod_id: str) -> ET.Eleme
     return action
 
 
-def sync_time_actions(menu_root: ET.Element, settings: dict, definitions: dict) -> None:
-    action_list = menu_root.find(".//onFrameActions")
-    if action_list is None:
-        raise ValueError("Menu.xml has no onFrameActions section")
-
-    for percent_key, def_name in settings.items():
-        existing = [
-            action
-            for action in action_list.findall("li")
-            if action.findtext("value2") == percent_key
-        ]
-        if not existing:
-            raise ValueError(f"No duration actions for setting {percent_key!r}")
-        values = definitions[def_name]["duration_values"]
-        keys_by_unit = {"ticks": {}, "days": {}, "hours": {}}
-        for action in existing:
-            key = required_text(action, "key")
-            classification = classify_time_key(key)
-            if classification is not None:
-                unit, index = classification
-                keys_by_unit[unit][index] = key
-
-        complete_units = [
-            unit for unit, keys in keys_by_unit.items() if len(keys) == len(values)
-        ]
-        if not complete_units:
-            raise ValueError(f"Duration actions do not match {def_name!r}")
-        source_unit = complete_units[0]
-        for target_unit in keys_by_unit:
-            for index in range(len(values)):
-                if index in keys_by_unit[target_unit]:
-                    continue
-                source_key = keys_by_unit[source_unit][index]
-                new_key = companion_key(
-                    source_key,
-                    source_unit,
-                    target_unit,
-                    index,
-                    len(values),
-                )
-                new_action = make_action(
-                    new_key,
-                    action_value(new_key, values),
-                    percent_key,
-                    definitions[def_name]["mod_id"],
-                )
-                action_children = list(action_list)
-                last_index = max(action_children.index(action) for action in existing)
-                new_action.tail = existing[-1].tail
-                action_list.insert(last_index + 1, new_action)
-                existing.append(new_action)
-                keys_by_unit[target_unit][index] = new_key
-
-        for action in existing:
-            action_key = required_text(action, "key")
-            value = action_value(action_key, values)
-            if value is not None:
-                value_node = action.find("value")
-                if value_node is None:
-                    raise ValueError(f"Missing value for action {action_key!r}")
-                value_node.text = value
-
-
 def duration_tokens(keys: dict[int, str], count: int, unit: str) -> str:
     if set(keys) != set(range(count)):
         raise ValueError(f"Missing {unit} duration actions")
@@ -281,140 +259,158 @@ def duration_tokens(keys: dict[int, str], count: int, unit: str) -> str:
     return tokens[0] if count == 1 else f"{tokens[0]}–{tokens[1]}"
 
 
-def update_menu(menu_root: ET.Element, settings: dict, definitions: dict) -> None:
-    settings_node = menu_root.find(".//settings")
-    if settings_node is None:
-        raise ValueError("Menu.xml has no settings section")
-    settings_items = list(settings_node)
-    resplice_headers = [
-        item
-        for item in settings_items
-        if item.get("Class") == SETTING_CLASS
-        and item.get("MayRequire") == "ReSplice.XOTR.Core"
-        and item.findtext("font") == "Medium"
-    ]
-    if len(resplice_headers) != 1:
-        raise ValueError(
-            f"Expected one ReSplice Core header, found {len(resplice_headers)}"
+def build_menu(definitions: dict[str, dict[str, object]]) -> ET.Element:
+    menu = ET.Element("Defs")
+    menu_def = ET.SubElement(menu, "XmlExtensions.SettingsMenuDef")
+    ET.SubElement(menu_def, "defName").text = "WhileYouWerentSleeping"
+    ET.SubElement(menu_def, "modId").text = OUR_MOD_ID
+    ET.SubElement(menu_def, "label").text = "While You Weren't Sleeping"
+    settings = ET.SubElement(menu_def, "settings")
+
+    intro = ET.SubElement(settings, "li", {"Class": SETTING_CLASS})
+    ET.SubElement(intro, "text").text = (
+        "Choose each hediff's duration percentage independently. "
+        "Values apply after restarting this game.\n"
+    )
+    ET.SubElement(intro, "font").text = "Small"
+    ET.SubElement(intro, "anchor").text = "Left"
+
+    definitions_by_mod = {}
+    for def_name, definition in definitions.items():
+        definitions_by_mod.setdefault(definition["mod_id"], []).append(def_name)
+
+    all_actions = []
+    for mod_id in ordered_mod_ids(set(definitions_by_mod)):
+        if mod_id != "Ludeon.RimWorld.Core":
+            header = ET.SubElement(
+                settings,
+                "li",
+                {"Class": SETTING_CLASS, "MayRequire": mod_id},
+            )
+            ET.SubElement(header, "text").text = MOD_LABELS.get(mod_id, mod_id)
+            ET.SubElement(header, "font").text = "Medium"
+            ET.SubElement(header, "anchor").text = "Left"
+
+        for def_name in sorted(definitions_by_mod[mod_id]):
+            definition = definitions[def_name]
+            key = setting_key(def_name)
+            values = definition["duration_values"]
+            keys_by_unit = duration_action_keys(def_name, len(values))
+            may_require = {} if mod_id == "Ludeon.RimWorld.Core" else {"MayRequire": mod_id}
+            dropdown = ET.SubElement(
+                settings,
+                "li",
+                {"Class": DROPDOWN_CLASS, **may_require},
+            )
+            ET.SubElement(dropdown, "key").text = key
+            ET.SubElement(dropdown, "defaultValue").text = "1"
+            label = str(definition["label"])
+            ET.SubElement(dropdown, "label").text = label[0].upper() + label[1:]
+            options = ET.SubElement(dropdown, "options")
+            for percent in range(0, 101, 5):
+                option = ET.SubElement(options, "li")
+                ET.SubElement(option, "label").text = f"{percent}%"
+                ET.SubElement(option, "value").text = format(percent / 100, ".2g")
+
+            description_item = ET.SubElement(
+                settings,
+                "li",
+                {"Class": SETTING_CLASS, **may_require},
+            )
+            text = ET.SubElement(description_item, "text")
+            tick_tokens = duration_tokens(
+                {index: name for index, name in enumerate(keys_by_unit["ticks"])},
+                len(values),
+                "ticks",
+            )
+            day_tokens = duration_tokens(
+                {index: name for index, name in enumerate(keys_by_unit["days"])},
+                len(values),
+                "days",
+            )
+            hour_tokens = duration_tokens(
+                {index: name for index, name in enumerate(keys_by_unit["hours"])},
+                len(values),
+                "hours",
+            )
+            title = label[0].upper() + label[1:]
+            description = str(definition["description"]).replace("\\n", "\n")
+            text.text = (
+                f"<b>{title} - {tick_tokens} ticks, {day_tokens} days "
+                f"or {hour_tokens} hours</b>\n\n"
+                f"{description}\n"
+            )
+            keys = ET.SubElement(description_item, "keys")
+            for unit in ("ticks", "days", "hours"):
+                for action_key in keys_by_unit[unit]:
+                    ET.SubElement(keys, "li").text = action_key
+                    all_actions.append(
+                        make_action(
+                            action_key,
+                            action_value(action_key, values),
+                            key,
+                            mod_id,
+                        )
+                    )
+            ET.SubElement(description_item, "font").text = "Small"
+            ET.SubElement(description_item, "anchor").text = "Left"
+
+    restart = ET.SubElement(settings, "li", {"Class": SETTING_CLASS})
+    ET.SubElement(restart, "text").text = "Restart the game so changes can apply.\n"
+    ET.SubElement(restart, "font").text = "Medium"
+    ET.SubElement(restart, "anchor").text = "Middle"
+
+    actions = ET.SubElement(menu_def, "onFrameActions")
+    actions.extend(all_actions)
+    return menu
+
+
+def write_test_list(definitions: dict[str, dict[str, object]]) -> None:
+    test_list = ET.Element("Defs")
+    definitions_by_mod = {}
+    for def_name, definition in definitions.items():
+        definitions_by_mod.setdefault(definition["mod_id"], []).append(def_name)
+
+    for mod_id in ordered_mod_ids(set(definitions_by_mod)):
+        def_names = definitions_by_mod[mod_id]
+        mod_list = ET.SubElement(
+            test_list,
+            "OMW_WhileYouWerentSleepingHediffs",
+            {"MayRequire": mod_id},
         )
-    resplice_text = resplice_headers[0].find("text")
-    if resplice_text is None:
-        raise ValueError("ReSplice Core header has no text element")
-    resplice_text.text = "ReSplice Core"
-    resplice_keys = resplice_headers[0].find("keys")
-    if resplice_keys is not None:
-        resplice_headers[0].remove(resplice_keys)
+        hediff_list = ET.SubElement(mod_list, "list")
+        for def_name in sorted(def_names):
+            ET.SubElement(hediff_list, "li").text = def_name
 
-    seen = set()
-    for index, item in enumerate(settings_items):
-        if item.get("Class") != DROPDOWN_CLASS:
-            continue
-        key = required_text(item, "key")
-        def_name = settings.get(key)
-        if def_name is None:
-            raise ValueError(f"No patch mapping for menu setting {key!r}")
-        seen.add(def_name)
-        definition = definitions[def_name]
-
-        default_value = item.find("defaultValue")
-        if default_value is None:
-            raise ValueError(f"Missing defaultValue for menu setting {key!r}")
-        default_value.text = "1"
-
-        label = item.find("label")
-        if label is not None:
-            source_label = str(definition["label"])
-            label.text = source_label[0].upper() + source_label[1:]
-
-        description_item = None
-        for candidate in settings_items[index + 1 :]:
-            if candidate.get("Class") == DROPDOWN_CLASS:
-                break
-            if (
-                candidate.get("Class") == SETTING_CLASS
-                and candidate.findtext("text", "").lstrip().startswith("<b>")
-            ):
-                description_item = candidate
-                break
-        if description_item is None:
-            raise ValueError(f"No description setting follows {key!r}")
-        text_node = description_item.find("text")
-        if text_node is None or text_node.text is None:
-            raise ValueError(f"Missing text for menu description {key!r}")
-        action_keys = {
-            "ticks": {},
-            "days": {},
-            "hours": {},
-        }
-        duration_values = definition["duration_values"]
-        for action in menu_root.findall(".//onFrameActions/li"):
-            if action.findtext("value2") != key:
-                continue
-            action_key = required_text(action, "key")
-            classification = classify_time_key(action_key)
-            if classification is not None:
-                unit, value_index = classification
-                action_keys[unit][value_index] = action_key
-        ticks = duration_tokens(action_keys["ticks"], len(duration_values), "ticks")
-        days = duration_tokens(action_keys["days"], len(duration_values), "days")
-        hours = duration_tokens(action_keys["hours"], len(duration_values), "hours")
-        source_label = str(definition["label"])
-        title = source_label[0].upper() + source_label[1:]
-        header = f"<b>{title} - {ticks} ticks, {days} days or {hours} hours</b>"
-        description = str(definition["description"]).replace("\\n", "\n")
-        text_node.text = f"{header}\n\n{description}\n"
-
-        keys_node = description_item.find("keys")
-        if keys_node is not None:
-            for child in list(keys_node):
-                keys_node.remove(child)
-            action_keys = [
-                action.findtext("key")
-                for action in menu_root.findall(".//onFrameActions/li")
-                if action.findtext("value2") == key
-            ]
-            for action_key in action_keys:
-                child = ET.SubElement(keys_node, "li")
-                child.text = action_key
-                child.tail = "\n          "
-            if action_keys:
-                keys_node[-1].tail = "\n        "
-
-    if seen != set(definitions):
-        missing = sorted(set(definitions) - seen)
-        extra = sorted(seen - set(definitions))
-        raise ValueError(f"Menu/reference mismatch; missing={missing}, extra={extra}")
+    ET.indent(test_list, space="  ")
+    output = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        + ET.tostring(test_list, encoding="unicode")
+        + "\n"
+    )
+    with TEST_LIST_FILE.open("w", encoding="utf-8", newline="") as stream:
+        stream.write(output)
 
 
-def render_xml(root: ET.Element, original: str) -> str:
-    declaration = original.splitlines()[0]
-    newline = "\r\n" if "\r\n" in original else "\n"
-    rendered = declaration + "\n" + ET.tostring(root, encoding="unicode") + "\n"
-    return rendered.replace("\n", newline)
-
-
-def write_updated(path: Path, root: ET.Element) -> None:
-    with path.open("r", encoding="utf-8", newline="") as stream:
-        original = stream.read()
-    rendered = render_xml(root, original)
+def write_generated_xml(path: Path, root: ET.Element) -> None:
+    ET.indent(root, space="  ")
+    output = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        + ET.tostring(root, encoding="unicode")
+        + "\n"
+    )
     with path.open("w", encoding="utf-8", newline="") as stream:
-        stream.write(rendered)
+        stream.write(output)
 
 
 def main() -> int:
     try:
         definitions = read_references()
-        patch_root = ET.parse(PATCH_FILE).getroot()
-        menu_root = ET.parse(MENU_FILE).getroot()
-        settings = percent_settings(patch_root, definitions)
-        if set(settings.values()) != set(definitions):
-            missing = sorted(set(definitions) - set(settings.values()))
-            extra = sorted(set(settings.values()) - set(definitions))
-            raise ValueError(f"Patch/reference mismatch; missing={missing}, extra={extra}")
-        sync_time_actions(menu_root, settings, definitions)
-        update_menu(menu_root, settings, definitions)
-        write_updated(PATCH_FILE, patch_root)
-        write_updated(MENU_FILE, menu_root)
+        patch_root = build_patch(definitions)
+        menu_root = build_menu(definitions)
+        write_test_list(definitions)
+        write_generated_xml(PATCH_FILE, patch_root)
+        write_generated_xml(MENU_FILE, menu_root)
     except (OSError, ET.ParseError, ValueError) as error:
         print(f"regenerate.py: {error}", file=sys.stderr)
         return 1

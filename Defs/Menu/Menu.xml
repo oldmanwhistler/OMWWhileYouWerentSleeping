@@ -5,7 +5,7 @@
     <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
     <label>While You Weren't Sleeping</label>
     <settings>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
+      <li Class="XmlExtensions.Setting.Text">
         <text>Choose each hediff's duration percentage independently. Values apply after restarting this game.
 </text>
         <font>Small</font>
@@ -103,7 +103,6 @@
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text">
-
         <text>&lt;b&gt;Psychic coma - {PsychicComaTicks} ticks, {PsychicComaDays} days or {PsychicComaHours} hours&lt;/b&gt;
 
 A form of benign coma during which the brain recovers from a psychic overload.
@@ -122,7 +121,7 @@ A form of benign coma during which the brain recovers from a psychic overload.
         <anchor>Left</anchor>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>RegenerationPercent</key>
+        <key>RegenerationComaPercent</key>
         <defaultValue>1</defaultValue>
         <label>Regeneration coma</label>
         <options>
@@ -213,20 +212,20 @@ A form of benign coma during which the brain recovers from a psychic overload.
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Regeneration coma - {RegenerationTicks} ticks, {RegenerationDays} days or {RegenerationHours} hours&lt;/b&gt;
+        <text>&lt;b&gt;Regeneration coma - {RegenerationComaTicks} ticks, {RegenerationComaDays} days or {RegenerationComaHours} hours&lt;/b&gt;
 
 Had this person not been genetically deathless, they would have already died from their health conditions. Instead, they have fallen into a regeneration coma, during which they will regenerate their body.
 </text>
         <keys>
-          <li>RegenerationTicks</li>
-          <li>RegenerationDays</li>
-          <li>RegenerationHours</li>
+          <li>RegenerationComaTicks</li>
+          <li>RegenerationComaDays</li>
+          <li>RegenerationComaHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
-              </li>
+      </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>ScanningPercent</key>
+        <key>ScanningSicknessPercent</key>
         <defaultValue>1</defaultValue>
         <label>Scanning sickness</label>
         <options>
@@ -317,20 +316,20 @@ Had this person not been genetically deathless, they would have already died fro
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Scanning sickness - {ScanningTicks} ticks, {ScanningDays} days or {ScanningHours} hours&lt;/b&gt;
+        <text>&lt;b&gt;Scanning sickness - {ScanningSicknessTicks} ticks, {ScanningSicknessDays} days or {ScanningSicknessHours} hours&lt;/b&gt;
 
 This person was scanned by a softscanner to produce a mechanoid subcore. The high-energy scanning device has caused disturbances in their brain chemistry which will take time to resolve themselves. There won't be any long-term damage.
 </text>
         <keys>
-          <li>ScanningDays</li>
-          <li>ScanningTicks</li>
-          <li>ScanningHours</li>
+          <li>ScanningSicknessTicks</li>
+          <li>ScanningSicknessDays</li>
+          <li>ScanningSicknessHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneLossPercent</key>
+        <key>XenogermLossShockPercent</key>
         <defaultValue>1</defaultValue>
         <label>Gene loss shock</label>
         <options>
@@ -421,20 +420,20 @@ This person was scanned by a softscanner to produce a mechanoid subcore. The hig
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Gene loss shock - {GeneLossTicks} ticks, {GeneLossDays} days or {GeneLossHours} hours&lt;/b&gt;
+        <text>&lt;b&gt;Gene loss shock - {XenogermLossShockTicks} ticks, {XenogermLossShockDays} days or {XenogermLossShockHours} hours&lt;/b&gt;
 
 This person's genes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.
 </text>
         <keys>
-          <li>GeneLossTicks</li>
-          <li>GeneLossDays</li>
-          <li>GeneLossHours</li>
+          <li>XenogermLossShockTicks</li>
+          <li>XenogermLossShockDays</li>
+          <li>XenogermLossShockHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneRegrowthPercent</key>
+        <key>XenogermReplicatingPercent</key>
         <defaultValue>1</defaultValue>
         <label>Genes regrowing</label>
         <options>
@@ -525,23 +524,23 @@ This person's genes were recently removed or expelled. This has destabilized the
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Genes regrowing - {GeneRegrowMin}–{GeneRegrowMax} ticks, {GeneRegrowDaysMin}–{GeneRegrowDaysMax} days or {GeneRegrowHoursMin}–{GeneRegrowHoursMax} hours&lt;/b&gt;
+        <text>&lt;b&gt;Genes regrowing - {XenogermReplicatingMin}–{XenogermReplicatingMax} ticks, {XenogermReplicatingDaysMin}–{XenogermReplicatingDaysMax} days or {XenogermReplicatingHoursMin}–{XenogermReplicatingHoursMax} hours&lt;/b&gt;
 
 This person's genetic material is regrowing. This process doesn't have any direct health effects. However, extracting their genes while they are regrowing will kill them.
 </text>
         <keys>
-          <li>GeneRegrowMin</li>
-          <li>GeneRegrowMax</li>
-          <li>GeneRegrowDaysMin</li>
-          <li>GeneRegrowDaysMax</li>
-          <li>GeneRegrowHoursMin</li>
-          <li>GeneRegrowHoursMax</li>
+          <li>XenogermReplicatingMin</li>
+          <li>XenogermReplicatingMax</li>
+          <li>XenogermReplicatingDaysMin</li>
+          <li>XenogermReplicatingDaysMax</li>
+          <li>XenogermReplicatingHoursMin</li>
+          <li>XenogermReplicatingHoursMax</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>XenogermComaPercent</key>
+        <key>XenogerminationComaPercent</key>
         <defaultValue>1</defaultValue>
         <label>Xenogermination coma</label>
         <options>
@@ -632,231 +631,23 @@ This person's genetic material is regrowing. This process doesn't have any direc
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Xenogermination coma - {XenogermTicks} ticks, {XenogermDays} days or {XenogermHours} hours&lt;/b&gt;
+        <text>&lt;b&gt;Xenogermination coma - {XenogerminationComaTicks} ticks, {XenogerminationComaDays} days or {XenogerminationComaHours} hours&lt;/b&gt;
 
 A xenogerm was implanted in this person. The xenogerm needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the xenogerm keeps them in a coma.
 
 The duration of this coma can be reduced by implanting a xenogerm with better medical facilities and more skilled doctors.
 </text>
         <keys>
-          <li>XenogermTicks</li>
-          <li>XenogermDays</li>
-          <li>XenogermHours</li>
+          <li>XenogerminationComaTicks</li>
+          <li>XenogerminationComaDays</li>
+          <li>XenogerminationComaHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
         <text>Anomaly</text>
         <font>Medium</font>
-        <anchor>Left</anchor>
-      </li>
-      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>BrainwipePercent</key>
-        <defaultValue>1</defaultValue>
-        <label>Brainwipe coma</label>
-        <options>
-          <li>
-            <label>0%</label>
-            <value>0</value>
-          </li>
-          <li>
-            <label>5%</label>
-            <value>0.05</value>
-          </li>
-          <li>
-            <label>10%</label>
-            <value>0.1</value>
-          </li>
-          <li>
-            <label>15%</label>
-            <value>0.15</value>
-          </li>
-          <li>
-            <label>20%</label>
-            <value>0.2</value>
-          </li>
-          <li>
-            <label>25%</label>
-            <value>0.25</value>
-          </li>
-          <li>
-            <label>30%</label>
-            <value>0.3</value>
-          </li>
-          <li>
-            <label>35%</label>
-            <value>0.35</value>
-          </li>
-          <li>
-            <label>40%</label>
-            <value>0.4</value>
-          </li>
-          <li>
-            <label>45%</label>
-            <value>0.45</value>
-          </li>
-          <li>
-            <label>50%</label>
-            <value>0.5</value>
-          </li>
-          <li>
-            <label>55%</label>
-            <value>0.55</value>
-          </li>
-          <li>
-            <label>60%</label>
-            <value>0.6</value>
-          </li>
-          <li>
-            <label>65%</label>
-            <value>0.65</value>
-          </li>
-          <li>
-            <label>70%</label>
-            <value>0.7</value>
-          </li>
-          <li>
-            <label>75%</label>
-            <value>0.75</value>
-          </li>
-          <li>
-            <label>80%</label>
-            <value>0.8</value>
-          </li>
-          <li>
-            <label>85%</label>
-            <value>0.85</value>
-          </li>
-          <li>
-            <label>90%</label>
-            <value>0.9</value>
-          </li>
-          <li>
-            <label>95%</label>
-            <value>0.95</value>
-          </li>
-          <li>
-            <label>100%</label>
-            <value>1</value>
-          </li>
-        </options>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
-        <text>&lt;b&gt;Brainwipe coma - {BrainwipeTicks} ticks, {BrainwipeDays} days or {BrainwipeHours} hours&lt;/b&gt;
-
-This person has had their memories erased. The violent nature of the process has put them into a coma.
-</text>
-        <keys>
-          <li>BrainwipeTicks</li>
-          <li>BrainwipeDays</li>
-          <li>BrainwipeHours</li>
-        </keys>
-        <font>Small</font>
-        <anchor>Left</anchor>
-      </li>
-      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>CubeComaPercent</key>
-        <defaultValue>1</defaultValue>
-        <label>Cube coma</label>
-        <options>
-          <li>
-            <label>0%</label>
-            <value>0</value>
-          </li>
-          <li>
-            <label>5%</label>
-            <value>0.05</value>
-          </li>
-          <li>
-            <label>10%</label>
-            <value>0.1</value>
-          </li>
-          <li>
-            <label>15%</label>
-            <value>0.15</value>
-          </li>
-          <li>
-            <label>20%</label>
-            <value>0.2</value>
-          </li>
-          <li>
-            <label>25%</label>
-            <value>0.25</value>
-          </li>
-          <li>
-            <label>30%</label>
-            <value>0.3</value>
-          </li>
-          <li>
-            <label>35%</label>
-            <value>0.35</value>
-          </li>
-          <li>
-            <label>40%</label>
-            <value>0.4</value>
-          </li>
-          <li>
-            <label>45%</label>
-            <value>0.45</value>
-          </li>
-          <li>
-            <label>50%</label>
-            <value>0.5</value>
-          </li>
-          <li>
-            <label>55%</label>
-            <value>0.55</value>
-          </li>
-          <li>
-            <label>60%</label>
-            <value>0.6</value>
-          </li>
-          <li>
-            <label>65%</label>
-            <value>0.65</value>
-          </li>
-          <li>
-            <label>70%</label>
-            <value>0.7</value>
-          </li>
-          <li>
-            <label>75%</label>
-            <value>0.75</value>
-          </li>
-          <li>
-            <label>80%</label>
-            <value>0.8</value>
-          </li>
-          <li>
-            <label>85%</label>
-            <value>0.85</value>
-          </li>
-          <li>
-            <label>90%</label>
-            <value>0.9</value>
-          </li>
-          <li>
-            <label>95%</label>
-            <value>0.95</value>
-          </li>
-          <li>
-            <label>100%</label>
-            <value>1</value>
-          </li>
-        </options>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
-        <text>&lt;b&gt;Cube coma - {CubeComaTicks} ticks, {CubeComaDays} days or {CubeComaHours} hours&lt;/b&gt;
-
-This person was connected to a golden cube and then separated from it. Severing the link this way has put them in a coma.
-</text>
-        <keys>
-          <li>CubeComaTicks</li>
-          <li>CubeComaDays</li>
-          <li>CubeComaHours</li>
-        </keys>
-        <font>Small</font>
         <anchor>Left</anchor>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
@@ -1073,757 +864,13 @@ A mixture of deadlife dust and advanced biochemicals course through this creatur
         <font>Small</font>
         <anchor>Left</anchor>
       </li>
-      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>VoidShockPercent</key>
-        <defaultValue>1</defaultValue>
-        <label>Void shock</label>
-        <options>
-          <li>
-            <label>0%</label>
-            <value>0</value>
-          </li>
-          <li>
-            <label>5%</label>
-            <value>0.05</value>
-          </li>
-          <li>
-            <label>10%</label>
-            <value>0.1</value>
-          </li>
-          <li>
-            <label>15%</label>
-            <value>0.15</value>
-          </li>
-          <li>
-            <label>20%</label>
-            <value>0.2</value>
-          </li>
-          <li>
-            <label>25%</label>
-            <value>0.25</value>
-          </li>
-          <li>
-            <label>30%</label>
-            <value>0.3</value>
-          </li>
-          <li>
-            <label>35%</label>
-            <value>0.35</value>
-          </li>
-          <li>
-            <label>40%</label>
-            <value>0.4</value>
-          </li>
-          <li>
-            <label>45%</label>
-            <value>0.45</value>
-          </li>
-          <li>
-            <label>50%</label>
-            <value>0.5</value>
-          </li>
-          <li>
-            <label>55%</label>
-            <value>0.55</value>
-          </li>
-          <li>
-            <label>60%</label>
-            <value>0.6</value>
-          </li>
-          <li>
-            <label>65%</label>
-            <value>0.65</value>
-          </li>
-          <li>
-            <label>70%</label>
-            <value>0.7</value>
-          </li>
-          <li>
-            <label>75%</label>
-            <value>0.75</value>
-          </li>
-          <li>
-            <label>80%</label>
-            <value>0.8</value>
-          </li>
-          <li>
-            <label>85%</label>
-            <value>0.85</value>
-          </li>
-          <li>
-            <label>90%</label>
-            <value>0.9</value>
-          </li>
-          <li>
-            <label>95%</label>
-            <value>0.95</value>
-          </li>
-          <li>
-            <label>100%</label>
-            <value>1</value>
-          </li>
-        </options>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
-        <text>&lt;b&gt;Void shock - {VoidShockTicks} ticks, {VoidShockDays} days or {VoidShockHours} hours&lt;/b&gt;
-
-This individual has witnessed the void. Their mind reels from the shock, overflowing with visions of infinite roiling, squirming, searing darkness stretching into the bottomless abyss from every surface and every screaming face.
-</text>
-        <keys>
-          <li>VoidShockTicks</li>
-          <li>VoidShockDays</li>
-          <li>VoidShockHours</li>
-        </keys>
-        <font>Small</font>
-        <anchor>Left</anchor>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
-        <text>Alpha Genes</text>
-        <font>Medium</font>
-        <anchor>Left</anchor>
-      </li>
-      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
-        <key>AG_EndoimplantPercent</key>
-        <defaultValue>1</defaultValue>
-        <label>Germline implantation coma</label>
-        <options>
-          <li>
-            <label>0%</label>
-            <value>0</value>
-          </li>
-          <li>
-            <label>5%</label>
-            <value>0.05</value>
-          </li>
-          <li>
-            <label>10%</label>
-            <value>0.1</value>
-          </li>
-          <li>
-            <label>15%</label>
-            <value>0.15</value>
-          </li>
-          <li>
-            <label>20%</label>
-            <value>0.2</value>
-          </li>
-          <li>
-            <label>25%</label>
-            <value>0.25</value>
-          </li>
-          <li>
-            <label>30%</label>
-            <value>0.3</value>
-          </li>
-          <li>
-            <label>35%</label>
-            <value>0.35</value>
-          </li>
-          <li>
-            <label>40%</label>
-            <value>0.4</value>
-          </li>
-          <li>
-            <label>45%</label>
-            <value>0.45</value>
-          </li>
-          <li>
-            <label>50%</label>
-            <value>0.5</value>
-          </li>
-          <li>
-            <label>55%</label>
-            <value>0.55</value>
-          </li>
-          <li>
-            <label>60%</label>
-            <value>0.6</value>
-          </li>
-          <li>
-            <label>65%</label>
-            <value>0.65</value>
-          </li>
-          <li>
-            <label>70%</label>
-            <value>0.7</value>
-          </li>
-          <li>
-            <label>75%</label>
-            <value>0.75</value>
-          </li>
-          <li>
-            <label>80%</label>
-            <value>0.8</value>
-          </li>
-          <li>
-            <label>85%</label>
-            <value>0.85</value>
-          </li>
-          <li>
-            <label>90%</label>
-            <value>0.9</value>
-          </li>
-          <li>
-            <label>95%</label>
-            <value>0.95</value>
-          </li>
-          <li>
-            <label>100%</label>
-            <value>1</value>
-          </li>
-        </options>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
-        <text>&lt;b&gt;Germline implantation coma - {AG_EndoimplantTicks} ticks, {AG_EndoimplantDays} days or {AG_EndoimplantHours} hours&lt;/b&gt;
-
-An new germline was implanted in this person by force. This will keep them in a coma for 4 days.
-</text>
-        <font>Small</font>
-        <anchor>Left</anchor>
-        <keys>
-          <li>AG_EndoimplantTicks</li>
-          <li>AG_EndoimplantDays</li>
-          <li>AG_EndoimplantHours</li>
-        </keys>
-      </li>
-      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
-        <key>AG_GeneRemovalPercent</key>
-        <defaultValue>1</defaultValue>
-        <label>Gene tampering coma</label>
-        <options>
-          <li>
-            <label>0%</label>
-            <value>0</value>
-          </li>
-          <li>
-            <label>5%</label>
-            <value>0.05</value>
-          </li>
-          <li>
-            <label>10%</label>
-            <value>0.1</value>
-          </li>
-          <li>
-            <label>15%</label>
-            <value>0.15</value>
-          </li>
-          <li>
-            <label>20%</label>
-            <value>0.2</value>
-          </li>
-          <li>
-            <label>25%</label>
-            <value>0.25</value>
-          </li>
-          <li>
-            <label>30%</label>
-            <value>0.3</value>
-          </li>
-          <li>
-            <label>35%</label>
-            <value>0.35</value>
-          </li>
-          <li>
-            <label>40%</label>
-            <value>0.4</value>
-          </li>
-          <li>
-            <label>45%</label>
-            <value>0.45</value>
-          </li>
-          <li>
-            <label>50%</label>
-            <value>0.5</value>
-          </li>
-          <li>
-            <label>55%</label>
-            <value>0.55</value>
-          </li>
-          <li>
-            <label>60%</label>
-            <value>0.6</value>
-          </li>
-          <li>
-            <label>65%</label>
-            <value>0.65</value>
-          </li>
-          <li>
-            <label>70%</label>
-            <value>0.7</value>
-          </li>
-          <li>
-            <label>75%</label>
-            <value>0.75</value>
-          </li>
-          <li>
-            <label>80%</label>
-            <value>0.8</value>
-          </li>
-          <li>
-            <label>85%</label>
-            <value>0.85</value>
-          </li>
-          <li>
-            <label>90%</label>
-            <value>0.9</value>
-          </li>
-          <li>
-            <label>95%</label>
-            <value>0.95</value>
-          </li>
-          <li>
-            <label>100%</label>
-            <value>1</value>
-          </li>
-        </options>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
-        <text>&lt;b&gt;Gene tampering coma - {AG_GeneRemovalTicks} ticks, {AG_GeneRemovalDays} days or {AG_GeneRemovalHours} hours&lt;/b&gt;
-
-The genes of this person were artificailly tampered with. This is greatly taxing on the organism and it will put them into a coma for 3 days.
-</text>
-        <font>Small</font>
-        <anchor>Left</anchor>
-        <keys>
-          <li>AG_GeneRemovalTicks</li>
-          <li>AG_GeneRemovalDays</li>
-          <li>AG_GeneRemovalHours</li>
-        </keys>
-      </li>
-      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
-        <key>AG_XenogermComaPercent</key>
-        <defaultValue>1</defaultValue>
-        <label>Forceful implantation coma</label>
-        <options>
-          <li>
-            <label>0%</label>
-            <value>0</value>
-          </li>
-          <li>
-            <label>5%</label>
-            <value>0.05</value>
-          </li>
-          <li>
-            <label>10%</label>
-            <value>0.1</value>
-          </li>
-          <li>
-            <label>15%</label>
-            <value>0.15</value>
-          </li>
-          <li>
-            <label>20%</label>
-            <value>0.2</value>
-          </li>
-          <li>
-            <label>25%</label>
-            <value>0.25</value>
-          </li>
-          <li>
-            <label>30%</label>
-            <value>0.3</value>
-          </li>
-          <li>
-            <label>35%</label>
-            <value>0.35</value>
-          </li>
-          <li>
-            <label>40%</label>
-            <value>0.4</value>
-          </li>
-          <li>
-            <label>45%</label>
-            <value>0.45</value>
-          </li>
-          <li>
-            <label>50%</label>
-            <value>0.5</value>
-          </li>
-          <li>
-            <label>55%</label>
-            <value>0.55</value>
-          </li>
-          <li>
-            <label>60%</label>
-            <value>0.6</value>
-          </li>
-          <li>
-            <label>65%</label>
-            <value>0.65</value>
-          </li>
-          <li>
-            <label>70%</label>
-            <value>0.7</value>
-          </li>
-          <li>
-            <label>75%</label>
-            <value>0.75</value>
-          </li>
-          <li>
-            <label>80%</label>
-            <value>0.8</value>
-          </li>
-          <li>
-            <label>85%</label>
-            <value>0.85</value>
-          </li>
-          <li>
-            <label>90%</label>
-            <value>0.9</value>
-          </li>
-          <li>
-            <label>95%</label>
-            <value>0.95</value>
-          </li>
-          <li>
-            <label>100%</label>
-            <value>1</value>
-          </li>
-        </options>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
-        <text>&lt;b&gt;Forceful implantation coma - {AG_XenogermComaTicks} ticks, {AG_XenogermComaDays} days or {AG_XenogermComaHours} hours&lt;/b&gt;
-
-A xenogerm was implanted in this person by force. This will keep them in a coma for 4 days.
-</text>
-        <font>Small</font>
-        <anchor>Left</anchor>
-        <keys>
-          <li>AG_XenogermComaTicks</li>
-          <li>AG_XenogermComaDays</li>
-          <li>AG_XenogermComaHours</li>
-        </keys>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="vanillaracesexpanded.lycanthrope">
-        <text>Vanilla Races Expanded - Lycanthrope
-</text>
-        <font>Medium</font>
-        <anchor>Left</anchor>
-      </li>
-      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="vanillaracesexpanded.lycanthrope">
-        <key>VRE_EndogerminationPercent</key>
-        <defaultValue>1</defaultValue>
-        <label>Endogermination coma</label>
-        <options>
-          <li>
-            <label>0%</label>
-            <value>0</value>
-          </li>
-          <li>
-            <label>5%</label>
-            <value>0.05</value>
-          </li>
-          <li>
-            <label>10%</label>
-            <value>0.1</value>
-          </li>
-          <li>
-            <label>15%</label>
-            <value>0.15</value>
-          </li>
-          <li>
-            <label>20%</label>
-            <value>0.2</value>
-          </li>
-          <li>
-            <label>25%</label>
-            <value>0.25</value>
-          </li>
-          <li>
-            <label>30%</label>
-            <value>0.3</value>
-          </li>
-          <li>
-            <label>35%</label>
-            <value>0.35</value>
-          </li>
-          <li>
-            <label>40%</label>
-            <value>0.4</value>
-          </li>
-          <li>
-            <label>45%</label>
-            <value>0.45</value>
-          </li>
-          <li>
-            <label>50%</label>
-            <value>0.5</value>
-          </li>
-          <li>
-            <label>55%</label>
-            <value>0.55</value>
-          </li>
-          <li>
-            <label>60%</label>
-            <value>0.6</value>
-          </li>
-          <li>
-            <label>65%</label>
-            <value>0.65</value>
-          </li>
-          <li>
-            <label>70%</label>
-            <value>0.7</value>
-          </li>
-          <li>
-            <label>75%</label>
-            <value>0.75</value>
-          </li>
-          <li>
-            <label>80%</label>
-            <value>0.8</value>
-          </li>
-          <li>
-            <label>85%</label>
-            <value>0.85</value>
-          </li>
-          <li>
-            <label>90%</label>
-            <value>0.9</value>
-          </li>
-          <li>
-            <label>95%</label>
-            <value>0.95</value>
-          </li>
-          <li>
-            <label>100%</label>
-            <value>1</value>
-          </li>
-        </options>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="vanillaracesexpanded.lycanthrope">
-        <text>&lt;b&gt;Endogermination coma - {VRE_EndogerminationTicks} ticks, {VRE_EndogerminationDays} days or {VRE_EndogerminationHours} hours&lt;/b&gt;
-
-A germline was implanted in this person. The germline needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the germline keeps them in a coma.
-
-The duration of this coma can be reduced by implanting a germline with better medical facilities and more skilled doctors.
-</text>
-        <font>Small</font>
-        <anchor>Left</anchor>
-        <keys>
-          <li>VRE_EndogerminationTicks</li>
-          <li>VRE_EndogerminationDays</li>
-          <li>VRE_EndogerminationHours</li>
-        </keys>
-      </li>
-      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="vanillaracesexpanded.lycanthrope">
-        <key>VRE_EndogermLossPercent</key>
-        <defaultValue>1</defaultValue>
-        <label>Endogene loss shock</label>
-        <options>
-          <li>
-            <label>0%</label>
-            <value>0</value>
-          </li>
-          <li>
-            <label>5%</label>
-            <value>0.05</value>
-          </li>
-          <li>
-            <label>10%</label>
-            <value>0.1</value>
-          </li>
-          <li>
-            <label>15%</label>
-            <value>0.15</value>
-          </li>
-          <li>
-            <label>20%</label>
-            <value>0.2</value>
-          </li>
-          <li>
-            <label>25%</label>
-            <value>0.25</value>
-          </li>
-          <li>
-            <label>30%</label>
-            <value>0.3</value>
-          </li>
-          <li>
-            <label>35%</label>
-            <value>0.35</value>
-          </li>
-          <li>
-            <label>40%</label>
-            <value>0.4</value>
-          </li>
-          <li>
-            <label>45%</label>
-            <value>0.45</value>
-          </li>
-          <li>
-            <label>50%</label>
-            <value>0.5</value>
-          </li>
-          <li>
-            <label>55%</label>
-            <value>0.55</value>
-          </li>
-          <li>
-            <label>60%</label>
-            <value>0.6</value>
-          </li>
-          <li>
-            <label>65%</label>
-            <value>0.65</value>
-          </li>
-          <li>
-            <label>70%</label>
-            <value>0.7</value>
-          </li>
-          <li>
-            <label>75%</label>
-            <value>0.75</value>
-          </li>
-          <li>
-            <label>80%</label>
-            <value>0.8</value>
-          </li>
-          <li>
-            <label>85%</label>
-            <value>0.85</value>
-          </li>
-          <li>
-            <label>90%</label>
-            <value>0.9</value>
-          </li>
-          <li>
-            <label>95%</label>
-            <value>0.95</value>
-          </li>
-          <li>
-            <label>100%</label>
-            <value>1</value>
-          </li>
-        </options>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="vanillaracesexpanded.lycanthrope">
-        <text>&lt;b&gt;Endogene loss shock - {VRE_EndogermLossTicks} ticks, {VRE_EndogermLossDays} days or {VRE_EndogermLossHours} hours&lt;/b&gt;
-
-This person's endogenes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.
-</text>
-        <font>Small</font>
-        <anchor>Left</anchor>
-        <keys>
-          <li>VRE_EndogermLossTicks</li>
-          <li>VRE_EndogermLossDays</li>
-          <li>VRE_EndogermLossHours</li>
-        </keys>
-      </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Neronix17.Outland.Genetics">
-        <text>Outland Genetics
-</text>
+        <text>Outland Genetics</text>
         <font>Medium</font>
         <anchor>Left</anchor>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Neronix17.Outland.Genetics">
-        <key>Outland_EndogerminationPercent</key>
-        <defaultValue>1</defaultValue>
-        <label>Endogermination coma</label>
-        <options>
-          <li>
-            <label>0%</label>
-            <value>0</value>
-          </li>
-          <li>
-            <label>5%</label>
-            <value>0.05</value>
-          </li>
-          <li>
-            <label>10%</label>
-            <value>0.1</value>
-          </li>
-          <li>
-            <label>15%</label>
-            <value>0.15</value>
-          </li>
-          <li>
-            <label>20%</label>
-            <value>0.2</value>
-          </li>
-          <li>
-            <label>25%</label>
-            <value>0.25</value>
-          </li>
-          <li>
-            <label>30%</label>
-            <value>0.3</value>
-          </li>
-          <li>
-            <label>35%</label>
-            <value>0.35</value>
-          </li>
-          <li>
-            <label>40%</label>
-            <value>0.4</value>
-          </li>
-          <li>
-            <label>45%</label>
-            <value>0.45</value>
-          </li>
-          <li>
-            <label>50%</label>
-            <value>0.5</value>
-          </li>
-          <li>
-            <label>55%</label>
-            <value>0.55</value>
-          </li>
-          <li>
-            <label>60%</label>
-            <value>0.6</value>
-          </li>
-          <li>
-            <label>65%</label>
-            <value>0.65</value>
-          </li>
-          <li>
-            <label>70%</label>
-            <value>0.7</value>
-          </li>
-          <li>
-            <label>75%</label>
-            <value>0.75</value>
-          </li>
-          <li>
-            <label>80%</label>
-            <value>0.8</value>
-          </li>
-          <li>
-            <label>85%</label>
-            <value>0.85</value>
-          </li>
-          <li>
-            <label>90%</label>
-            <value>0.9</value>
-          </li>
-          <li>
-            <label>95%</label>
-            <value>0.95</value>
-          </li>
-          <li>
-            <label>100%</label>
-            <value>1</value>
-          </li>
-        </options>
-      </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="Neronix17.Outland.Genetics">
-        <text>&lt;b&gt;Endogermination coma - {Outland_EndogerminationTicks} ticks, {Outland_EndogerminationDays} days or {Outland_EndogerminationHours} hours&lt;/b&gt;
-
-A endogerm was implanted in this person. The endogerm needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the endogerm keeps them in a coma.
-
-The duration of this coma can be reduced by implanting a endogerm with better medical facilities and more skilled doctors.
-</text>
-        <font>Small</font>
-        <anchor>Left</anchor>
-        <keys>
-          <li>Outland_EndogerminationTicks</li>
-          <li>Outland_EndogerminationDays</li>
-          <li>Outland_EndogerminationHours</li>
-        </keys>
-      </li>
-      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Neronix17.Outland.Genetics">
-        <key>Outland_EndogermLossPercent</key>
+        <key>Outland_EndogermLossShockPercent</key>
         <defaultValue>1</defaultValue>
         <label>Endogene loss shock</label>
         <options>
@@ -1914,17 +961,17 @@ The duration of this coma can be reduced by implanting a endogerm with better me
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Neronix17.Outland.Genetics">
-        <text>&lt;b&gt;Endogene loss shock - {Outland_EndogermLossTicks} ticks, {Outland_EndogermLossDays} days or {Outland_EndogermLossHours} hours&lt;/b&gt;
+        <text>&lt;b&gt;Endogene loss shock - {Outland_EndogermLossShockTicks} ticks, {Outland_EndogermLossShockDays} days or {Outland_EndogermLossShockHours} hours&lt;/b&gt;
 
 This person's genes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.
 </text>
+        <keys>
+          <li>Outland_EndogermLossShockTicks</li>
+          <li>Outland_EndogermLossShockDays</li>
+          <li>Outland_EndogermLossShockHours</li>
+        </keys>
         <font>Small</font>
         <anchor>Left</anchor>
-        <keys>
-          <li>Outland_EndogermLossTicks</li>
-          <li>Outland_EndogermLossDays</li>
-          <li>Outland_EndogermLossHours</li>
-        </keys>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Neronix17.Outland.Genetics">
         <key>Outland_EndogermReplicatingPercent</key>
@@ -2022,8 +1069,6 @@ This person's genes were recently removed or expelled. This has destabilized the
 
 This person's genetic material is regrowing. This process doesn't have any direct health effects. However, extracting their genes while they are regrowing will kill them.
 </text>
-        <font>Small</font>
-        <anchor>Left</anchor>
         <keys>
           <li>Outland_EndogermReplicatingMin</li>
           <li>Outland_EndogermReplicatingMax</li>
@@ -2032,6 +1077,114 @@ This person's genetic material is regrowing. This process doesn't have any direc
           <li>Outland_EndogermReplicatingHoursMin</li>
           <li>Outland_EndogermReplicatingHoursMax</li>
         </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogerminationComaPercent</key>
+        <defaultValue>1</defaultValue>
+        <label>Endogermination coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="Neronix17.Outland.Genetics">
+        <text>&lt;b&gt;Endogermination coma - {Outland_EndogerminationComaTicks} ticks, {Outland_EndogerminationComaDays} days or {Outland_EndogerminationComaHours} hours&lt;/b&gt;
+
+A endogerm was implanted in this person. The endogerm needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the endogerm keeps them in a coma.
+
+The duration of this coma can be reduced by implanting a endogerm with better medical facilities and more skilled doctors.
+</text>
+        <keys>
+          <li>Outland_EndogerminationComaTicks</li>
+          <li>Outland_EndogerminationComaDays</li>
+          <li>Outland_EndogerminationComaHours</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="ReSplice.XOTR.Core">
         <text>ReSplice Core</text>
@@ -2136,15 +1289,547 @@ A voidspike was infused into this person. Given the inhuman nature of the proces
 
 The duration of this coma can not be reduced by any known means.
 </text>
-        <font>Small</font>
-        <anchor>Left</anchor>
         <keys>
           <li>RS_InfusionComaTicks</li>
           <li>RS_InfusionComaDays</li>
           <li>RS_InfusionComaHours</li>
         </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
       </li>
-      <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
+      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
+        <text>Alpha Genes</text>
+        <font>Medium</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
+        <key>AG_EndoimplantationComaPercent</key>
+        <defaultValue>1</defaultValue>
+        <label>Germline implantation coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
+        <text>&lt;b&gt;Germline implantation coma - {AG_EndoimplantationComaTicks} ticks, {AG_EndoimplantationComaDays} days or {AG_EndoimplantationComaHours} hours&lt;/b&gt;
+
+An new germline was implanted in this person by force. This will keep them in a coma for 4 days.
+</text>
+        <keys>
+          <li>AG_EndoimplantationComaTicks</li>
+          <li>AG_EndoimplantationComaDays</li>
+          <li>AG_EndoimplantationComaHours</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
+        <key>AG_GeneRemovalComaPercent</key>
+        <defaultValue>1</defaultValue>
+        <label>Gene tampering coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
+        <text>&lt;b&gt;Gene tampering coma - {AG_GeneRemovalComaTicks} ticks, {AG_GeneRemovalComaDays} days or {AG_GeneRemovalComaHours} hours&lt;/b&gt;
+
+The genes of this person were artificailly tampered with. This is greatly taxing on the organism and it will put them into a coma for 3 days.
+</text>
+        <keys>
+          <li>AG_GeneRemovalComaTicks</li>
+          <li>AG_GeneRemovalComaDays</li>
+          <li>AG_GeneRemovalComaHours</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
+        <key>AG_XenogerminationComaPercent</key>
+        <defaultValue>1</defaultValue>
+        <label>Forceful implantation coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
+        <text>&lt;b&gt;Forceful implantation coma - {AG_XenogerminationComaTicks} ticks, {AG_XenogerminationComaDays} days or {AG_XenogerminationComaHours} hours&lt;/b&gt;
+
+A xenogerm was implanted in this person by force. This will keep them in a coma for 4 days.
+</text>
+        <keys>
+          <li>AG_XenogerminationComaTicks</li>
+          <li>AG_XenogerminationComaDays</li>
+          <li>AG_XenogerminationComaHours</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="vanillaracesexpanded.lycanthrope">
+        <text>Vanilla Races Expanded - Lycanthrope</text>
+        <font>Medium</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogermLossShockPercent</key>
+        <defaultValue>1</defaultValue>
+        <label>Endogene loss shock</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="vanillaracesexpanded.lycanthrope">
+        <text>&lt;b&gt;Endogene loss shock - {VRE_EndogermLossShockTicks} ticks, {VRE_EndogermLossShockDays} days or {VRE_EndogermLossShockHours} hours&lt;/b&gt;
+
+This person's endogenes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.
+</text>
+        <keys>
+          <li>VRE_EndogermLossShockTicks</li>
+          <li>VRE_EndogermLossShockDays</li>
+          <li>VRE_EndogermLossShockHours</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogerminationComaPercent</key>
+        <defaultValue>1</defaultValue>
+        <label>Endogermination coma</label>
+        <options>
+          <li>
+            <label>0%</label>
+            <value>0</value>
+          </li>
+          <li>
+            <label>5%</label>
+            <value>0.05</value>
+          </li>
+          <li>
+            <label>10%</label>
+            <value>0.1</value>
+          </li>
+          <li>
+            <label>15%</label>
+            <value>0.15</value>
+          </li>
+          <li>
+            <label>20%</label>
+            <value>0.2</value>
+          </li>
+          <li>
+            <label>25%</label>
+            <value>0.25</value>
+          </li>
+          <li>
+            <label>30%</label>
+            <value>0.3</value>
+          </li>
+          <li>
+            <label>35%</label>
+            <value>0.35</value>
+          </li>
+          <li>
+            <label>40%</label>
+            <value>0.4</value>
+          </li>
+          <li>
+            <label>45%</label>
+            <value>0.45</value>
+          </li>
+          <li>
+            <label>50%</label>
+            <value>0.5</value>
+          </li>
+          <li>
+            <label>55%</label>
+            <value>0.55</value>
+          </li>
+          <li>
+            <label>60%</label>
+            <value>0.6</value>
+          </li>
+          <li>
+            <label>65%</label>
+            <value>0.65</value>
+          </li>
+          <li>
+            <label>70%</label>
+            <value>0.7</value>
+          </li>
+          <li>
+            <label>75%</label>
+            <value>0.75</value>
+          </li>
+          <li>
+            <label>80%</label>
+            <value>0.8</value>
+          </li>
+          <li>
+            <label>85%</label>
+            <value>0.85</value>
+          </li>
+          <li>
+            <label>90%</label>
+            <value>0.9</value>
+          </li>
+          <li>
+            <label>95%</label>
+            <value>0.95</value>
+          </li>
+          <li>
+            <label>100%</label>
+            <value>1</value>
+          </li>
+        </options>
+      </li>
+      <li Class="XmlExtensions.Setting.Text" MayRequire="vanillaracesexpanded.lycanthrope">
+        <text>&lt;b&gt;Endogermination coma - {VRE_EndogerminationComaTicks} ticks, {VRE_EndogerminationComaDays} days or {VRE_EndogerminationComaHours} hours&lt;/b&gt;
+
+A germline was implanted in this person. The germline needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the germline keeps them in a coma.
+
+The duration of this coma can be reduced by implanting a germline with better medical facilities and more skilled doctors.
+</text>
+        <keys>
+          <li>VRE_EndogerminationComaTicks</li>
+          <li>VRE_EndogerminationComaDays</li>
+          <li>VRE_EndogerminationComaHours</li>
+        </keys>
+        <font>Small</font>
+        <anchor>Left</anchor>
+      </li>
+      <li Class="XmlExtensions.Setting.Text">
         <text>Restart the game so changes can apply.
 </text>
         <font>Medium</font>
@@ -2172,175 +1857,133 @@ The duration of this coma can not be reduced by any known means.
         <value2>PsychicComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>RegenerationTicks</key>
+        <key>RegenerationComaTicks</key>
         <value>420000</value>
-        <value2>RegenerationPercent</value2>
+        <value2>RegenerationComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>RegenerationDays</key>
+        <key>RegenerationComaDays</key>
         <value>7</value>
-        <value2>RegenerationPercent</value2>
+        <value2>RegenerationComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>RegenerationHours</key>
+        <key>RegenerationComaHours</key>
         <value>168</value>
-        <value2>RegenerationPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>ScanningDays</key>
-        <value>4</value>
-        <value2>ScanningPercent</value2>
+        <value2>RegenerationComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>ScanningTicks</key>
+        <key>ScanningSicknessTicks</key>
         <value>240000</value>
-        <value2>ScanningPercent</value2>
+        <value2>ScanningSicknessPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>ScanningHours</key>
+        <key>ScanningSicknessDays</key>
+        <value>4</value>
+        <value2>ScanningSicknessPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>ScanningSicknessHours</key>
         <value>96</value>
-        <value2>ScanningPercent</value2>
+        <value2>ScanningSicknessPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneLossTicks</key>
+        <key>XenogermLossShockTicks</key>
         <value>120000</value>
-        <value2>GeneLossPercent</value2>
+        <value2>XenogermLossShockPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneLossDays</key>
+        <key>XenogermLossShockDays</key>
         <value>2</value>
-        <value2>GeneLossPercent</value2>
+        <value2>XenogermLossShockPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneLossHours</key>
+        <key>XenogermLossShockHours</key>
         <value>48</value>
-        <value2>GeneLossPercent</value2>
+        <value2>XenogermLossShockPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneRegrowMin</key>
+        <key>XenogermReplicatingMin</key>
         <value>6000000</value>
-        <value2>GeneRegrowthPercent</value2>
+        <value2>XenogermReplicatingPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneRegrowMax</key>
+        <key>XenogermReplicatingMax</key>
         <value>8400000</value>
-        <value2>GeneRegrowthPercent</value2>
+        <value2>XenogermReplicatingPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneRegrowDaysMin</key>
+        <key>XenogermReplicatingDaysMin</key>
         <value>100</value>
-        <value2>GeneRegrowthPercent</value2>
+        <value2>XenogermReplicatingPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneRegrowDaysMax</key>
+        <key>XenogermReplicatingDaysMax</key>
         <value>140</value>
-        <value2>GeneRegrowthPercent</value2>
+        <value2>XenogermReplicatingPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneRegrowHoursMin</key>
+        <key>XenogermReplicatingHoursMin</key>
         <value>2400</value>
-        <value2>GeneRegrowthPercent</value2>
+        <value2>XenogermReplicatingPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>GeneRegrowHoursMax</key>
+        <key>XenogermReplicatingHoursMax</key>
         <value>3360</value>
-        <value2>GeneRegrowthPercent</value2>
+        <value2>XenogermReplicatingPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>XenogermTicks</key>
+        <key>XenogerminationComaTicks</key>
         <value>120000</value>
-        <value2>XenogermComaPercent</value2>
+        <value2>XenogerminationComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>XenogermDays</key>
+        <key>XenogerminationComaDays</key>
         <value>2</value>
-        <value2>XenogermComaPercent</value2>
+        <value2>XenogerminationComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
-        <key>XenogermHours</key>
+        <key>XenogerminationComaHours</key>
         <value>48</value>
-        <value2>XenogermComaPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>BrainwipeTicks</key>
-        <value>24000</value>
-        <value2>BrainwipePercent</value2>
+        <value2>XenogerminationComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>BrainwipeDays</key>
-        <value>0.4</value>
-        <value2>BrainwipePercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>BrainwipeHours</key>
-        <value>9.6</value>
-        <value2>BrainwipePercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>CubeComaTicks</key>
-        <value>1440000</value>
-        <value2>CubeComaPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>CubeComaDays</key>
-        <value>24</value>
-        <value2>CubeComaPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>CubeComaHours</key>
-        <value>576</value>
-        <value2>CubeComaPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>DarkPsychicShockMin</key>
         <value>60000</value>
@@ -2375,14 +2018,14 @@ The duration of this coma can not be reduced by any known means.
         <value2>DarkPsychicShockPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>DarkPsychicShockHoursMax</key>
         <value>48</value>
         <value2>DarkPsychicShockPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>ResurrectionComaMin</key>
         <value>10000</value>
@@ -2417,182 +2060,35 @@ The duration of this coma can not be reduced by any known means.
         <value2>ResurrectionComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>ResurrectionComaHoursMax</key>
         <value>6</value>
         <value2>ResurrectionComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>VoidShockTicks</key>
-        <value>60000</value>
-        <value2>VoidShockPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
       </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>VoidShockDays</key>
-        <value>1</value>
-        <value2>VoidShockPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
-        <key>VoidShockHours</key>
-        <value>24</value>
-        <value2>VoidShockPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
-        <key>AG_EndoimplantTicks</key>
-        <value>240000</value>
-        <value2>AG_EndoimplantPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
-        <key>AG_EndoimplantDays</key>
-        <value>4</value>
-        <value2>AG_EndoimplantPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
-        <key>AG_EndoimplantHours</key>
-        <value>96</value>
-        <value2>AG_EndoimplantPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
-        <key>AG_GeneRemovalTicks</key>
-        <value>180000</value>
-        <value2>AG_GeneRemovalPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
-        <key>AG_GeneRemovalDays</key>
-        <value>3</value>
-        <value2>AG_GeneRemovalPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
-        <key>AG_GeneRemovalHours</key>
-        <value>72</value>
-        <value2>AG_GeneRemovalPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
-        <key>AG_XenogermComaTicks</key>
-        <value>240000</value>
-        <value2>AG_XenogermComaPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
-        <key>AG_XenogermComaDays</key>
-        <value>4</value>
-        <value2>AG_XenogermComaPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
-        <key>AG_XenogermComaHours</key>
-        <value>96</value>
-        <value2>AG_XenogermComaPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
-        <key>VRE_EndogerminationTicks</key>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogermLossShockTicks</key>
         <value>120000</value>
-        <value2>VRE_EndogerminationPercent</value2>
+        <value2>Outland_EndogermLossShockPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
-        <key>VRE_EndogerminationDays</key>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogermLossShockDays</key>
         <value>2</value>
-        <value2>VRE_EndogerminationPercent</value2>
+        <value2>Outland_EndogermLossShockPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
-        <key>VRE_EndogerminationHours</key>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogermLossShockHours</key>
         <value>48</value>
-        <value2>VRE_EndogerminationPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
-        <key>VRE_EndogermLossTicks</key>
-        <value>120000</value>
-        <value2>VRE_EndogermLossPercent</value2>
+        <value2>Outland_EndogermLossShockPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
-        <key>VRE_EndogermLossDays</key>
-        <value>2</value>
-        <value2>VRE_EndogermLossPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
-        <key>VRE_EndogermLossHours</key>
-        <value>48</value>
-        <value2>VRE_EndogermLossPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
-        <key>Outland_EndogerminationTicks</key>
-        <value>120000</value>
-        <value2>Outland_EndogerminationPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
-        <key>Outland_EndogerminationDays</key>
-        <value>2</value>
-        <value2>Outland_EndogerminationPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
-        <key>Outland_EndogerminationHours</key>
-        <value>48</value>
-        <value2>Outland_EndogerminationPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
-        <key>Outland_EndogermLossTicks</key>
-        <value>120000</value>
-        <value2>Outland_EndogermLossPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
-        <key>Outland_EndogermLossDays</key>
-        <value>2</value>
-        <value2>Outland_EndogermLossPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-      </li>
-      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
-        <key>Outland_EndogermLossHours</key>
-        <value>48</value>
-        <value2>Outland_EndogermLossPercent</value2>
-        <isKey2>true</isKey2>
-        <operation>*</operation>
-        </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
         <key>Outland_EndogermReplicatingMin</key>
         <value>6000000</value>
@@ -2627,14 +2123,35 @@ The duration of this coma can not be reduced by any known means.
         <value2>Outland_EndogermReplicatingPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
         <key>Outland_EndogermReplicatingHoursMax</key>
         <value>3360</value>
         <value2>Outland_EndogermReplicatingPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogerminationComaTicks</key>
+        <value>120000</value>
+        <value2>Outland_EndogerminationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogerminationComaDays</key>
+        <value>2</value>
+        <value2>Outland_EndogerminationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogerminationComaHours</key>
+        <value>48</value>
+        <value2>Outland_EndogerminationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="ReSplice.XOTR.Core">
         <key>RS_InfusionComaTicks</key>
         <value>60000</value>
@@ -2649,13 +2166,118 @@ The duration of this coma can not be reduced by any known means.
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
-    <li Class="XmlExtensions.Action.SetSetting" MayRequire="ReSplice.XOTR.Core">
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="ReSplice.XOTR.Core">
         <key>RS_InfusionComaHours</key>
         <value>24</value>
         <value2>RS_InfusionComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
-        </li>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_EndoimplantationComaTicks</key>
+        <value>240000</value>
+        <value2>AG_EndoimplantationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_EndoimplantationComaDays</key>
+        <value>4</value>
+        <value2>AG_EndoimplantationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_EndoimplantationComaHours</key>
+        <value>96</value>
+        <value2>AG_EndoimplantationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_GeneRemovalComaTicks</key>
+        <value>180000</value>
+        <value2>AG_GeneRemovalComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_GeneRemovalComaDays</key>
+        <value>3</value>
+        <value2>AG_GeneRemovalComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_GeneRemovalComaHours</key>
+        <value>72</value>
+        <value2>AG_GeneRemovalComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_XenogerminationComaTicks</key>
+        <value>240000</value>
+        <value2>AG_XenogerminationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_XenogerminationComaDays</key>
+        <value>4</value>
+        <value2>AG_XenogerminationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_XenogerminationComaHours</key>
+        <value>96</value>
+        <value2>AG_XenogerminationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogermLossShockTicks</key>
+        <value>120000</value>
+        <value2>VRE_EndogermLossShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogermLossShockDays</key>
+        <value>2</value>
+        <value2>VRE_EndogermLossShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogermLossShockHours</key>
+        <value>48</value>
+        <value2>VRE_EndogermLossShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogerminationComaTicks</key>
+        <value>120000</value>
+        <value2>VRE_EndogerminationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogerminationComaDays</key>
+        <value>2</value>
+        <value2>VRE_EndogerminationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogerminationComaHours</key>
+        <value>48</value>
+        <value2>VRE_EndogerminationComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+      </li>
     </onFrameActions>
   </XmlExtensions.SettingsMenuDef>
 </Defs>
