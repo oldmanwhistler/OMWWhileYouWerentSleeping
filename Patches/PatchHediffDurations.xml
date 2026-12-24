@@ -2,14 +2,13 @@
 <Patch>
   <Operation Class="XmlExtensions.UseSetting">
     <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-    <key>PsychicComaPercent</key>
-    <defaultValue>1</defaultValue>
+    <key>PsychicComaTicks</key>
+    <defaultValue>7500</defaultValue>
     <apply>
-      <Operation Class="XmlExtensions.PatchOperationMath">
-        <xpath>/Defs/HediffDef[defName="PsychicComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-        <value>{PsychicComaPercent}</value>
-        <operation>*</operation>
-      </Operation>
+      <Operation Class="XmlExtensions.PatchOperationReplace">
+          <xpath>/Defs/HediffDef[defName="PsychicComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
+          <value><disappearsAfterTicks>{PsychicComaTicks}</disappearsAfterTicks></value>
+        </Operation>
     </apply>
   </Operation>
   <Operation Class="PatchOperationFindMod">
@@ -18,13 +17,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>RegenerationComaPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>RegenerationComaTicks</key>
+      <defaultValue>420000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="RegenerationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{RegenerationComaPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{RegenerationComaTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -35,13 +33,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>ScanningSicknessPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>ScanningSicknessDays</key>
+      <defaultValue>4</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="ScanningSickness"]/initialSeverity</xpath>
-          <value>{ScanningSicknessPercent}</value>
-          <operation>*</operation>
+          <value><initialSeverity>{ScanningSicknessDays}</initialSeverity></value>
         </Operation>
       </apply>
     </match>
@@ -52,13 +49,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>XenogermLossShockPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>XenogermLossShockTicks</key>
+      <defaultValue>120000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="XenogermLossShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{XenogermLossShockPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{XenogermLossShockTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -69,13 +65,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>XenogermReplicatingPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>XenogermReplicatingTicks</key>
+      <defaultValue>6000000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="XenogermReplicating"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{XenogermReplicatingPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{XenogermReplicatingTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -86,13 +81,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>XenogerminationComaPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>XenogerminationComaTicks</key>
+      <defaultValue>120000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="XenogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{XenogerminationComaPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{XenogerminationComaTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -103,13 +97,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>DarkPsychicShockPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>DarkPsychicShockTicks</key>
+      <defaultValue>60000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="DarkPsychicShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{DarkPsychicShockPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{DarkPsychicShockTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -120,13 +113,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>ResurrectionComaPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>ResurrectionComaTicks</key>
+      <defaultValue>10000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="ResurrectionComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{ResurrectionComaPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{ResurrectionComaTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -137,13 +129,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>Outland_EndogermLossShockPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>Outland_EndogermLossShockTicks</key>
+      <defaultValue>120000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="Outland_EndogermLossShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{Outland_EndogermLossShockPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{Outland_EndogermLossShockTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -154,13 +145,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>Outland_EndogermReplicatingPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>Outland_EndogermReplicatingTicks</key>
+      <defaultValue>6000000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="Outland_EndogermReplicating"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{Outland_EndogermReplicatingPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{Outland_EndogermReplicatingTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -171,13 +161,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>Outland_EndogerminationComaPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>Outland_EndogerminationComaTicks</key>
+      <defaultValue>120000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="Outland_EndogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{Outland_EndogerminationComaPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{Outland_EndogerminationComaTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -188,13 +177,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>RS_InfusionComaPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>RS_InfusionComaTicks</key>
+      <defaultValue>120000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="RS_InfusionComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{RS_InfusionComaPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{RS_InfusionComaTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -205,13 +193,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>AG_EndoimplantationComaPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>AG_EndoimplantationComaTicks</key>
+      <defaultValue>96000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="AG_EndoimplantationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{AG_EndoimplantationComaPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{AG_EndoimplantationComaTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -222,13 +209,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>AG_GeneRemovalComaPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>AG_GeneRemovalComaTicks</key>
+      <defaultValue>72000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="AG_GeneRemovalComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{AG_GeneRemovalComaPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{AG_GeneRemovalComaTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -239,13 +225,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>AG_XenogerminationComaPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>AG_XenogerminationComaTicks</key>
+      <defaultValue>120000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="AG_XenogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{AG_XenogerminationComaPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{AG_XenogerminationComaTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -256,13 +241,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>VRE_EndogermLossShockPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>VRE_EndogermLossShockTicks</key>
+      <defaultValue>120000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="VRE_EndogermLossShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{VRE_EndogermLossShockPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{VRE_EndogermLossShockTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
@@ -273,13 +257,12 @@
     </mods>
     <match Class="XmlExtensions.UseSetting">
       <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-      <key>VRE_EndogerminationComaPercent</key>
-      <defaultValue>1</defaultValue>
+      <key>VRE_EndogerminationComaTicks</key>
+      <defaultValue>120000</defaultValue>
       <apply>
-        <Operation Class="XmlExtensions.PatchOperationMath">
+        <Operation Class="XmlExtensions.PatchOperationReplace">
           <xpath>/Defs/HediffDef[defName="VRE_EndogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-          <value>{VRE_EndogerminationComaPercent}</value>
-          <operation>*</operation>
+          <value><disappearsAfterTicks>{VRE_EndogerminationComaTicks}</disappearsAfterTicks></value>
         </Operation>
       </apply>
     </match>
