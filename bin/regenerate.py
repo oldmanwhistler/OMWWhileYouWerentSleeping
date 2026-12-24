@@ -332,7 +332,7 @@ def update_menu(menu_root: ET.Element, settings: dict, definitions: dict) -> Non
         hours = duration_tokens(action_keys["hours"], len(duration_values), "hours")
         source_label = str(definition["label"])
         title = source_label[0].upper() + source_label[1:]
-        header = f"<b>{title} - {ticks} ticks, {days} days and {hours} hours</b>"
+        header = f"<b>{title} - {ticks} ticks, {days} days or {hours} hours</b>"
         description = str(definition["description"]).replace("\\n", "\n")
         text_node.text = f"{header}\n\n{description}\n"
 
