@@ -2233,28 +2233,28 @@ The duration of this coma can not be reduced by any known means.
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>BrainwipeTicks</key>
-        <value>60000</value>
+        <value>24000</value>
         <value2>BrainwipePercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>BrainwipeDays</key>
-        <value>1</value>
+        <value>0.4</value>
         <value2>BrainwipePercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
         </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>CubeComaTicks</key>
-        <value>60000</value>
+        <value>1440000</value>
         <value2>CubeComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>CubeComaDays</key>
-        <value>1</value>
+        <value>24</value>
         <value2>CubeComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
