@@ -10,12 +10,13 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-REFERENCES = ROOT / "References"
+REFERENCES = ROOT / "Hediffs"
 PATCH_FILE = ROOT / "Patches" / "PatchHediffDurations.xml"
 MENU_FILE = ROOT / "Defs" / "Menu" / "Menu.xml"
 SETTING_CLASS = "XmlExtensions.Setting.Text"
 DROPDOWN_CLASS = "XmlExtensions.Setting.DropdownButton"
 TICKS_PER_DAY = 60_000
+TICKS_PER_HOUR = 2_500
 
 
 def required_text(element: ET.Element, path: str) -> str:
@@ -125,37 +126,18 @@ def percent_settings(patch_root: ET.Element, definitions: dict) -> dict[str, str
     return settings
 
 
-def action_value(key: str, values: list[int]) -> str | None:
-    suffixes = (
-        ("DaysMin", "days", 0),
-        ("DaysMax", "days", 1),
-        ("TicksMin", "ticks", 0),
-        ("TicksMax", "ticks", 1),
-        ("Min", "ticks", 0),
-        ("Max", "ticks", 1),
-        ("Days", "days", 0),
-        ("Ticks", "ticks", 0),
-    )
-    for suffix, unit, index in suffixes:
-        if key.endswith(suffix):
-            if index >= len(values):
-                raise ValueError(f"Action {key!r} needs duration value {index + 1}")
-            value = values[index]
-            if unit == "days":
-                value /= TICKS_PER_DAY
-            return format(value, ".7g")
-    return None
-
-
 def classify_time_key(key: str) -> tuple[str, int] | None:
     suffixes = (
         ("DaysMin", "days", 0),
         ("DaysMax", "days", 1),
+        ("HoursMin", "hours", 0),
+        ("HoursMax", "hours", 1),
         ("TicksMin", "ticks", 0),
         ("TicksMax", "ticks", 1),
         ("Min", "ticks", 0),
         ("Max", "ticks", 1),
         ("Days", "days", 0),
+        ("Hours", "hours", 0),
         ("Ticks", "ticks", 0),
     )
     for suffix, unit, index in suffixes:
@@ -164,24 +146,46 @@ def classify_time_key(key: str) -> tuple[str, int] | None:
     return None
 
 
-def companion_key(key: str, unit: str, index: int, count: int) -> str:
-    if count == 1:
-        suffix = "Ticks" if unit == "days" else "Days"
-        current_suffix = "Days" if unit == "days" else "Ticks"
-        return key[: -len(current_suffix)] + suffix
-
+def action_value(key: str, values: list[int]) -> str:
+    classification = classify_time_key(key)
+    if classification is None:
+        raise ValueError(f"Cannot determine duration unit for action {key!r}")
+    unit, index = classification
+    if index >= len(values):
+        raise ValueError(f"Action {key!r} needs duration value {index + 1}")
+    value = values[index]
     if unit == "days":
-        for suffix in ("DaysMin", "DaysMax"):
-            if key.endswith(suffix):
-                return key[: -len(suffix)] + ("Min" if index == 0 else "Max")
+        value /= TICKS_PER_DAY
+    elif unit == "hours":
+        value /= TICKS_PER_HOUR
+    return format(value, ".7g")
+
+
+def companion_key(
+    key: str,
+    source_unit: str,
+    target_unit: str,
+    index: int,
+    count: int,
+) -> str:
+    if count == 1:
+        source_suffix = source_unit.capitalize()
+        target_suffix = target_unit.capitalize()
     else:
-        for suffix in ("TicksMin", "TicksMax"):
-            if key.endswith(suffix):
-                return key[: -len(suffix)] + ("DaysMin" if index == 0 else "DaysMax")
-        for suffix in ("Min", "Max"):
-            if key.endswith(suffix):
-                return key[: -len(suffix)] + ("DaysMin" if index == 0 else "DaysMax")
-    raise ValueError(f"Cannot derive companion duration key from {key!r}")
+        suffixes = {
+            "ticks": ("TicksMin", "TicksMax", "Min", "Max"),
+            "days": ("DaysMin", "DaysMax"),
+            "hours": ("HoursMin", "HoursMax"),
+        }[source_unit]
+        source_suffix = next((suffix for suffix in suffixes if key.endswith(suffix)), "")
+        if not source_suffix:
+            raise ValueError(f"Cannot derive companion duration key from {key!r}")
+        target_suffix = {
+            "ticks": ("Min", "Max"),
+            "days": ("DaysMin", "DaysMax"),
+            "hours": ("HoursMin", "HoursMax"),
+        }[target_unit][index]
+    return key[: -len(source_suffix)] + target_suffix
 
 
 def make_action(key: str, value: str, percent_key: str, mod_id: str) -> ET.Element:
@@ -217,7 +221,7 @@ def sync_time_actions(menu_root: ET.Element, settings: dict, definitions: dict) 
         if not existing:
             raise ValueError(f"No duration actions for setting {percent_key!r}")
         values = definitions[def_name]["duration_values"]
-        keys_by_unit = {"ticks": {}, "days": {}}
+        keys_by_unit = {"ticks": {}, "days": {}, "hours": {}}
         for action in existing:
             key = required_text(action, "key")
             classification = classify_time_key(key)
@@ -225,24 +229,24 @@ def sync_time_actions(menu_root: ET.Element, settings: dict, definitions: dict) 
                 unit, index = classification
                 keys_by_unit[unit][index] = key
 
-        if len(keys_by_unit["ticks"]) != len(values) and len(keys_by_unit["days"]) != len(values):
+        complete_units = [
+            unit for unit, keys in keys_by_unit.items() if len(keys) == len(values)
+        ]
+        if not complete_units:
             raise ValueError(f"Duration actions do not match {def_name!r}")
-        if len(keys_by_unit["ticks"]) != len(values):
-            source_unit = "days"
-            target_unit = "ticks"
-        elif len(keys_by_unit["days"]) != len(values):
-            source_unit = "ticks"
-            target_unit = "days"
-        else:
-            source_unit = ""
-            target_unit = ""
-
-        if target_unit:
+        source_unit = complete_units[0]
+        for target_unit in keys_by_unit:
             for index in range(len(values)):
-                source_key = keys_by_unit[source_unit].get(index)
-                if source_key is None:
-                    raise ValueError(f"Missing duration {source_unit} action for {def_name!r}")
-                new_key = companion_key(source_key, source_unit, index, len(values))
+                if index in keys_by_unit[target_unit]:
+                    continue
+                source_key = keys_by_unit[source_unit][index]
+                new_key = companion_key(
+                    source_key,
+                    source_unit,
+                    target_unit,
+                    index,
+                    len(values),
+                )
                 new_action = make_action(
                     new_key,
                     action_value(new_key, values),
@@ -312,6 +316,7 @@ def update_menu(menu_root: ET.Element, settings: dict, definitions: dict) -> Non
         action_keys = {
             "ticks": {},
             "days": {},
+            "hours": {},
         }
         duration_values = definition["duration_values"]
         for action in menu_root.findall(".//onFrameActions/li"):
@@ -324,9 +329,10 @@ def update_menu(menu_root: ET.Element, settings: dict, definitions: dict) -> Non
                 action_keys[unit][value_index] = action_key
         ticks = duration_tokens(action_keys["ticks"], len(duration_values), "ticks")
         days = duration_tokens(action_keys["days"], len(duration_values), "days")
+        hours = duration_tokens(action_keys["hours"], len(duration_values), "hours")
         source_label = str(definition["label"])
         title = source_label[0].upper() + source_label[1:]
-        header = f"<b>{title} - {ticks} ticks or {days} days</b>"
+        header = f"<b>{title} - {ticks} ticks, {days} days and {hours} hours</b>"
         description = str(definition["description"]).replace("\\n", "\n")
         text_node.text = f"{header}\n\n{description}\n"
 

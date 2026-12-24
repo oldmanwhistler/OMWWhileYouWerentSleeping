@@ -104,13 +104,14 @@
       </li>
       <li Class="XmlExtensions.Setting.Text">
 
-        <text>&lt;b&gt;Psychic coma - {PsychicComaTicks} ticks or {PsychicComaDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Psychic coma - {PsychicComaTicks} ticks, {PsychicComaDays} days and {PsychicComaHours} hours&lt;/b&gt;
 
 A form of benign coma during which the brain recovers from a psychic overload.
 </text>
         <keys>
           <li>PsychicComaTicks</li>
           <li>PsychicComaDays</li>
+          <li>PsychicComaHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -212,13 +213,14 @@ A form of benign coma during which the brain recovers from a psychic overload.
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Regeneration coma - {RegenerationTicks} ticks or {RegenerationDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Regeneration coma - {RegenerationTicks} ticks, {RegenerationDays} days and {RegenerationHours} hours&lt;/b&gt;
 
 Had this person not been genetically deathless, they would have already died from their health conditions. Instead, they have fallen into a regeneration coma, during which they will regenerate their body.
 </text>
         <keys>
           <li>RegenerationTicks</li>
           <li>RegenerationDays</li>
+          <li>RegenerationHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -315,13 +317,14 @@ Had this person not been genetically deathless, they would have already died fro
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Scanning sickness - {ScanningTicks} ticks or {ScanningDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Scanning sickness - {ScanningTicks} ticks, {ScanningDays} days and {ScanningHours} hours&lt;/b&gt;
 
 This person was scanned by a softscanner to produce a mechanoid subcore. The high-energy scanning device has caused disturbances in their brain chemistry which will take time to resolve themselves. There won't be any long-term damage.
 </text>
         <keys>
           <li>ScanningDays</li>
           <li>ScanningTicks</li>
+          <li>ScanningHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -418,13 +421,14 @@ This person was scanned by a softscanner to produce a mechanoid subcore. The hig
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Gene loss shock - {GeneLossTicks} ticks or {GeneLossDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Gene loss shock - {GeneLossTicks} ticks, {GeneLossDays} days and {GeneLossHours} hours&lt;/b&gt;
 
 This person's genes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.
 </text>
         <keys>
           <li>GeneLossTicks</li>
           <li>GeneLossDays</li>
+          <li>GeneLossHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -521,7 +525,7 @@ This person's genes were recently removed or expelled. This has destabilized the
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Genes regrowing - {GeneRegrowMin}–{GeneRegrowMax} ticks or {GeneRegrowDaysMin}–{GeneRegrowDaysMax} days&lt;/b&gt;
+        <text>&lt;b&gt;Genes regrowing - {GeneRegrowMin}–{GeneRegrowMax} ticks, {GeneRegrowDaysMin}–{GeneRegrowDaysMax} days and {GeneRegrowHoursMin}–{GeneRegrowHoursMax} hours&lt;/b&gt;
 
 This person's genetic material is regrowing. This process doesn't have any direct health effects. However, extracting their genes while they are regrowing will kill them.
 </text>
@@ -530,6 +534,8 @@ This person's genetic material is regrowing. This process doesn't have any direc
           <li>GeneRegrowMax</li>
           <li>GeneRegrowDaysMin</li>
           <li>GeneRegrowDaysMax</li>
+          <li>GeneRegrowHoursMin</li>
+          <li>GeneRegrowHoursMax</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -626,7 +632,7 @@ This person's genetic material is regrowing. This process doesn't have any direc
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
-        <text>&lt;b&gt;Xenogermination coma - {XenogermTicks} ticks or {XenogermDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Xenogermination coma - {XenogermTicks} ticks, {XenogermDays} days and {XenogermHours} hours&lt;/b&gt;
 
 A xenogerm was implanted in this person. The xenogerm needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the xenogerm keeps them in a coma.
 
@@ -635,6 +641,7 @@ The duration of this coma can be reduced by implanting a xenogerm with better me
         <keys>
           <li>XenogermTicks</li>
           <li>XenogermDays</li>
+          <li>XenogermHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -736,13 +743,14 @@ The duration of this coma can be reduced by implanting a xenogerm with better me
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
-        <text>&lt;b&gt;Brainwipe coma - {BrainwipeTicks} ticks or {BrainwipeDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Brainwipe coma - {BrainwipeTicks} ticks, {BrainwipeDays} days and {BrainwipeHours} hours&lt;/b&gt;
 
 This person has had their memories erased. The violent nature of the process has put them into a coma.
 </text>
         <keys>
           <li>BrainwipeTicks</li>
           <li>BrainwipeDays</li>
+          <li>BrainwipeHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -839,13 +847,14 @@ This person has had their memories erased. The violent nature of the process has
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
-        <text>&lt;b&gt;Cube coma - {CubeComaTicks} ticks or {CubeComaDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Cube coma - {CubeComaTicks} ticks, {CubeComaDays} days and {CubeComaHours} hours&lt;/b&gt;
 
 This person was connected to a golden cube and then separated from it. Severing the link this way has put them in a coma.
 </text>
         <keys>
           <li>CubeComaTicks</li>
           <li>CubeComaDays</li>
+          <li>CubeComaHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -942,7 +951,7 @@ This person was connected to a golden cube and then separated from it. Severing 
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
-        <text>&lt;b&gt;Dark psychic shock - {DarkPsychicShockMin}–{DarkPsychicShockMax} ticks or {DarkPsychicShockDaysMin}–{DarkPsychicShockDaysMax} days&lt;/b&gt;
+        <text>&lt;b&gt;Dark psychic shock - {DarkPsychicShockMin}–{DarkPsychicShockMax} ticks, {DarkPsychicShockDaysMin}–{DarkPsychicShockDaysMax} days and {DarkPsychicShockHoursMin}–{DarkPsychicShockHoursMax} hours&lt;/b&gt;
 
 Part of this person's neural pattern has been disrupted by a dark psychic power. The shock from this process has left them in a temporary coma.
 </text>
@@ -951,6 +960,8 @@ Part of this person's neural pattern has been disrupted by a dark psychic power.
           <li>DarkPsychicShockMax</li>
           <li>DarkPsychicShockDaysMin</li>
           <li>DarkPsychicShockDaysMax</li>
+          <li>DarkPsychicShockHoursMin</li>
+          <li>DarkPsychicShockHoursMax</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -1047,7 +1058,7 @@ Part of this person's neural pattern has been disrupted by a dark psychic power.
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
-        <text>&lt;b&gt;Resurrection coma - {ResurrectionComaMin}–{ResurrectionComaMax} ticks or {ResurrectionComaDaysMin}–{ResurrectionComaDaysMax} days&lt;/b&gt;
+        <text>&lt;b&gt;Resurrection coma - {ResurrectionComaMin}–{ResurrectionComaMax} ticks, {ResurrectionComaDaysMin}–{ResurrectionComaDaysMax} days and {ResurrectionComaHoursMin}–{ResurrectionComaHoursMax} hours&lt;/b&gt;
 
 A mixture of deadlife dust and advanced biochemicals course through this creature's veins.
 </text>
@@ -1056,6 +1067,8 @@ A mixture of deadlife dust and advanced biochemicals course through this creatur
           <li>ResurrectionComaMax</li>
           <li>ResurrectionComaDaysMin</li>
           <li>ResurrectionComaDaysMax</li>
+          <li>ResurrectionComaHoursMin</li>
+          <li>ResurrectionComaHoursMax</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -1152,13 +1165,14 @@ A mixture of deadlife dust and advanced biochemicals course through this creatur
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Anomaly">
-        <text>&lt;b&gt;Void shock - {VoidShockTicks} ticks or {VoidShockDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Void shock - {VoidShockTicks} ticks, {VoidShockDays} days and {VoidShockHours} hours&lt;/b&gt;
 
 This individual has witnessed the void. Their mind reels from the shock, overflowing with visions of infinite roiling, squirming, searing darkness stretching into the bottomless abyss from every surface and every screaming face.
 </text>
         <keys>
           <li>VoidShockTicks</li>
           <li>VoidShockDays</li>
+          <li>VoidShockHours</li>
         </keys>
         <font>Small</font>
         <anchor>Left</anchor>
@@ -1260,7 +1274,7 @@ This individual has witnessed the void. Their mind reels from the shock, overflo
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
-        <text>&lt;b&gt;Germline implantation coma - {AG_EndoimplantTicks} ticks or {AG_EndoimplantDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Germline implantation coma - {AG_EndoimplantTicks} ticks, {AG_EndoimplantDays} days and {AG_EndoimplantHours} hours&lt;/b&gt;
 
 An new germline was implanted in this person by force. This will keep them in a coma for 4 days.
 </text>
@@ -1269,6 +1283,7 @@ An new germline was implanted in this person by force. This will keep them in a 
         <keys>
           <li>AG_EndoimplantTicks</li>
           <li>AG_EndoimplantDays</li>
+          <li>AG_EndoimplantHours</li>
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
@@ -1363,7 +1378,7 @@ An new germline was implanted in this person by force. This will keep them in a 
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
-        <text>&lt;b&gt;Gene tampering coma - {AG_GeneRemovalTicks} ticks or {AG_GeneRemovalDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Gene tampering coma - {AG_GeneRemovalTicks} ticks, {AG_GeneRemovalDays} days and {AG_GeneRemovalHours} hours&lt;/b&gt;
 
 The genes of this person were artificailly tampered with. This is greatly taxing on the organism and it will put them into a coma for 3 days.
 </text>
@@ -1372,6 +1387,7 @@ The genes of this person were artificailly tampered with. This is greatly taxing
         <keys>
           <li>AG_GeneRemovalTicks</li>
           <li>AG_GeneRemovalDays</li>
+          <li>AG_GeneRemovalHours</li>
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="sarg.alphagenes">
@@ -1466,7 +1482,7 @@ The genes of this person were artificailly tampered with. This is greatly taxing
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="sarg.alphagenes">
-        <text>&lt;b&gt;Forceful implantation coma - {AG_XenogermComaTicks} ticks or {AG_XenogermComaDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Forceful implantation coma - {AG_XenogermComaTicks} ticks, {AG_XenogermComaDays} days and {AG_XenogermComaHours} hours&lt;/b&gt;
 
 A xenogerm was implanted in this person by force. This will keep them in a coma for 4 days.
 </text>
@@ -1475,6 +1491,7 @@ A xenogerm was implanted in this person by force. This will keep them in a coma 
         <keys>
           <li>AG_XenogermComaTicks</li>
           <li>AG_XenogermComaDays</li>
+          <li>AG_XenogermComaHours</li>
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="vanillaracesexpanded.lycanthrope">
@@ -1575,7 +1592,7 @@ A xenogerm was implanted in this person by force. This will keep them in a coma 
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="vanillaracesexpanded.lycanthrope">
-        <text>&lt;b&gt;Endogermination coma - {VRE_EndogerminationTicks} ticks or {VRE_EndogerminationDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Endogermination coma - {VRE_EndogerminationTicks} ticks, {VRE_EndogerminationDays} days and {VRE_EndogerminationHours} hours&lt;/b&gt;
 
 A germline was implanted in this person. The germline needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the germline keeps them in a coma.
 
@@ -1586,6 +1603,7 @@ The duration of this coma can be reduced by implanting a germline with better me
         <keys>
           <li>VRE_EndogerminationTicks</li>
           <li>VRE_EndogerminationDays</li>
+          <li>VRE_EndogerminationHours</li>
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="vanillaracesexpanded.lycanthrope">
@@ -1680,7 +1698,7 @@ The duration of this coma can be reduced by implanting a germline with better me
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="vanillaracesexpanded.lycanthrope">
-        <text>&lt;b&gt;Endogene loss shock - {VRE_EndogermLossTicks} ticks or {VRE_EndogermLossDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Endogene loss shock - {VRE_EndogermLossTicks} ticks, {VRE_EndogermLossDays} days and {VRE_EndogermLossHours} hours&lt;/b&gt;
 
 This person's endogenes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.
 </text>
@@ -1689,6 +1707,7 @@ This person's endogenes were recently removed or expelled. This has destabilized
         <keys>
           <li>VRE_EndogermLossTicks</li>
           <li>VRE_EndogermLossDays</li>
+          <li>VRE_EndogermLossHours</li>
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Neronix17.Outland.Genetics">
@@ -1789,7 +1808,7 @@ This person's endogenes were recently removed or expelled. This has destabilized
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Neronix17.Outland.Genetics">
-        <text>&lt;b&gt;Endogermination coma - {Outland_EndogerminationTicks} ticks or {Outland_EndogerminationDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Endogermination coma - {Outland_EndogerminationTicks} ticks, {Outland_EndogerminationDays} days and {Outland_EndogerminationHours} hours&lt;/b&gt;
 
 A endogerm was implanted in this person. The endogerm needs time to integrate itself into the host and modify the genes and chemistry of various tissues throughout the body. During this time, the person cannot safely wake up, so the endogerm keeps them in a coma.
 
@@ -1800,6 +1819,7 @@ The duration of this coma can be reduced by implanting a endogerm with better me
         <keys>
           <li>Outland_EndogerminationTicks</li>
           <li>Outland_EndogerminationDays</li>
+          <li>Outland_EndogerminationHours</li>
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Neronix17.Outland.Genetics">
@@ -1894,7 +1914,7 @@ The duration of this coma can be reduced by implanting a endogerm with better me
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Neronix17.Outland.Genetics">
-        <text>&lt;b&gt;Endogene loss shock - {Outland_EndogermLossTicks} ticks or {Outland_EndogermLossDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Endogene loss shock - {Outland_EndogermLossTicks} ticks, {Outland_EndogermLossDays} days and {Outland_EndogermLossHours} hours&lt;/b&gt;
 
 This person's genes were recently removed or expelled. This has destabilized the person's metabolism and hormones, leaving them temporarily weak and drowsy, with a weakened immune system.
 </text>
@@ -1903,6 +1923,7 @@ This person's genes were recently removed or expelled. This has destabilized the
         <keys>
           <li>Outland_EndogermLossTicks</li>
           <li>Outland_EndogermLossDays</li>
+          <li>Outland_EndogermLossHours</li>
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="Neronix17.Outland.Genetics">
@@ -1997,7 +2018,7 @@ This person's genes were recently removed or expelled. This has destabilized the
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Neronix17.Outland.Genetics">
-        <text>&lt;b&gt;Endogenes regrowing - {Outland_EndogermReplicatingMin}–{Outland_EndogermReplicatingMax} ticks or {Outland_EndogermReplicatingDaysMin}–{Outland_EndogermReplicatingDaysMax} days&lt;/b&gt;
+        <text>&lt;b&gt;Endogenes regrowing - {Outland_EndogermReplicatingMin}–{Outland_EndogermReplicatingMax} ticks, {Outland_EndogermReplicatingDaysMin}–{Outland_EndogermReplicatingDaysMax} days and {Outland_EndogermReplicatingHoursMin}–{Outland_EndogermReplicatingHoursMax} hours&lt;/b&gt;
 
 This person's genetic material is regrowing. This process doesn't have any direct health effects. However, extracting their genes while they are regrowing will kill them.
 </text>
@@ -2008,6 +2029,8 @@ This person's genetic material is regrowing. This process doesn't have any direc
           <li>Outland_EndogermReplicatingMax</li>
           <li>Outland_EndogermReplicatingDaysMin</li>
           <li>Outland_EndogermReplicatingDaysMax</li>
+          <li>Outland_EndogermReplicatingHoursMin</li>
+          <li>Outland_EndogermReplicatingHoursMax</li>
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="ReSplice.XOTR.Core">
@@ -2112,7 +2135,7 @@ This person's genetic material is regrowing. This process doesn't have any direc
         </options>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="ReSplice.XOTR.Core">
-        <text>&lt;b&gt;Infusion coma - {RS_InfusionComaTicks} ticks or {RS_InfusionComaDays} days&lt;/b&gt;
+        <text>&lt;b&gt;Infusion coma - {RS_InfusionComaTicks} ticks, {RS_InfusionComaDays} days and {RS_InfusionComaHours} hours&lt;/b&gt;
 
 A voidspike was infused into this person. Given the inhuman nature of the process, the body needs time to adjust itself to it and the modification of its genes.
 
@@ -2123,6 +2146,7 @@ The duration of this coma can not be reduced by any known means.
         <keys>
           <li>RS_InfusionComaTicks</li>
           <li>RS_InfusionComaDays</li>
+          <li>RS_InfusionComaHours</li>
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="Ludeon.RimWorld.Biotech">
@@ -2147,6 +2171,13 @@ The duration of this coma can not be reduced by any known means.
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
+      <li Class="XmlExtensions.Action.SetSetting">
+        <key>PsychicComaHours</key>
+        <value>3</value>
+        <value2>PsychicComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
         <key>RegenerationTicks</key>
         <value>420000</value>
@@ -2162,6 +2193,13 @@ The duration of this coma can not be reduced by any known means.
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>RegenerationHours</key>
+        <value>168</value>
+        <value2>RegenerationPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
         <key>ScanningDays</key>
         <value>4</value>
         <value2>ScanningPercent</value2>
@@ -2171,6 +2209,13 @@ The duration of this coma can not be reduced by any known means.
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
         <key>ScanningTicks</key>
         <value>240000</value>
+        <value2>ScanningPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>ScanningHours</key>
+        <value>96</value>
         <value2>ScanningPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
@@ -2189,6 +2234,13 @@ The duration of this coma can not be reduced by any known means.
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>GeneLossHours</key>
+        <value>48</value>
+        <value2>GeneLossPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
         <key>GeneRegrowMin</key>
         <value>6000000</value>
@@ -2218,6 +2270,20 @@ The duration of this coma can not be reduced by any known means.
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>GeneRegrowHoursMin</key>
+        <value>2400</value>
+        <value2>GeneRegrowthPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>GeneRegrowHoursMax</key>
+        <value>3360</value>
+        <value2>GeneRegrowthPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
         <key>XenogermTicks</key>
         <value>120000</value>
         <value2>XenogermComaPercent</value2>
@@ -2231,6 +2297,13 @@ The duration of this coma can not be reduced by any known means.
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Biotech">
+        <key>XenogermHours</key>
+        <value>48</value>
+        <value2>XenogermComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>BrainwipeTicks</key>
         <value>24000</value>
@@ -2246,6 +2319,13 @@ The duration of this coma can not be reduced by any known means.
         <operation>*</operation>
         </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>BrainwipeHours</key>
+        <value>9.6</value>
+        <value2>BrainwipePercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>CubeComaTicks</key>
         <value>1440000</value>
         <value2>CubeComaPercent</value2>
@@ -2255,6 +2335,13 @@ The duration of this coma can not be reduced by any known means.
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>CubeComaDays</key>
         <value>24</value>
+        <value2>CubeComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>CubeComaHours</key>
+        <value>576</value>
         <value2>CubeComaPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
@@ -2288,6 +2375,20 @@ The duration of this coma can not be reduced by any known means.
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>DarkPsychicShockHoursMin</key>
+        <value>24</value>
+        <value2>DarkPsychicShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>DarkPsychicShockHoursMax</key>
+        <value>48</value>
+        <value2>DarkPsychicShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>ResurrectionComaMin</key>
         <value>10000</value>
         <value2>ResurrectionComaPercent</value2>
@@ -2316,6 +2417,20 @@ The duration of this coma can not be reduced by any known means.
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>ResurrectionComaHoursMin</key>
+        <value>4</value>
+        <value2>ResurrectionComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>ResurrectionComaHoursMax</key>
+        <value>6</value>
+        <value2>ResurrectionComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>VoidShockTicks</key>
         <value>60000</value>
         <value2>VoidShockPercent</value2>
@@ -2325,6 +2440,13 @@ The duration of this coma can not be reduced by any known means.
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
         <key>VoidShockDays</key>
         <value>1</value>
+        <value2>VoidShockPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Ludeon.RimWorld.Anomaly">
+        <key>VoidShockHours</key>
+        <value>24</value>
         <value2>VoidShockPercent</value2>
         <isKey2>true</isKey2>
         <operation>*</operation>
@@ -2344,6 +2466,13 @@ The duration of this coma can not be reduced by any known means.
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_EndoimplantHours</key>
+        <value>96</value>
+        <value2>AG_EndoimplantPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
         <key>AG_GeneRemovalTicks</key>
         <value>180000</value>
         <value2>AG_GeneRemovalPercent</value2>
@@ -2358,6 +2487,13 @@ The duration of this coma can not be reduced by any known means.
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_GeneRemovalHours</key>
+        <value>72</value>
+        <value2>AG_GeneRemovalPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
         <key>AG_XenogermComaTicks</key>
         <value>240000</value>
         <value2>AG_XenogermComaPercent</value2>
@@ -2371,6 +2507,13 @@ The duration of this coma can not be reduced by any known means.
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="sarg.alphagenes">
+        <key>AG_XenogermComaHours</key>
+        <value>96</value>
+        <value2>AG_XenogermComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
         <key>VRE_EndogerminationTicks</key>
         <value>120000</value>
@@ -2386,6 +2529,13 @@ The duration of this coma can not be reduced by any known means.
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogerminationHours</key>
+        <value>48</value>
+        <value2>VRE_EndogerminationPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
         <key>VRE_EndogermLossTicks</key>
         <value>120000</value>
         <value2>VRE_EndogermLossPercent</value2>
@@ -2399,6 +2549,13 @@ The duration of this coma can not be reduced by any known means.
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="vanillaracesexpanded.lycanthrope">
+        <key>VRE_EndogermLossHours</key>
+        <value>48</value>
+        <value2>VRE_EndogermLossPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
         <key>Outland_EndogerminationTicks</key>
         <value>120000</value>
@@ -2414,6 +2571,13 @@ The duration of this coma can not be reduced by any known means.
         <operation>*</operation>
       </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogerminationHours</key>
+        <value>48</value>
+        <value2>Outland_EndogerminationPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
         <key>Outland_EndogermLossTicks</key>
         <value>120000</value>
         <value2>Outland_EndogermLossPercent</value2>
@@ -2427,6 +2591,13 @@ The duration of this coma can not be reduced by any known means.
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogermLossHours</key>
+        <value>48</value>
+        <value2>Outland_EndogermLossPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
         <key>Outland_EndogermReplicatingMin</key>
         <value>6000000</value>
@@ -2455,6 +2626,20 @@ The duration of this coma can not be reduced by any known means.
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogermReplicatingHoursMin</key>
+        <value>2400</value>
+        <value2>Outland_EndogermReplicatingPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
+      <li Class="XmlExtensions.Action.SetSetting" MayRequire="Neronix17.Outland.Genetics">
+        <key>Outland_EndogermReplicatingHoursMax</key>
+        <value>3360</value>
+        <value2>Outland_EndogermReplicatingPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
       <li Class="XmlExtensions.Action.SetSetting" MayRequire="ReSplice.XOTR.Core">
         <key>RS_InfusionComaTicks</key>
         <value>60000</value>
@@ -2469,6 +2654,13 @@ The duration of this coma can not be reduced by any known means.
         <isKey2>true</isKey2>
         <operation>*</operation>
       </li>
+    <li Class="XmlExtensions.Action.SetSetting" MayRequire="ReSplice.XOTR.Core">
+        <key>RS_InfusionComaHours</key>
+        <value>24</value>
+        <value2>RS_InfusionComaPercent</value2>
+        <isKey2>true</isKey2>
+        <operation>*</operation>
+        </li>
     </onFrameActions>
   </XmlExtensions.SettingsMenuDef>
 </Defs>
