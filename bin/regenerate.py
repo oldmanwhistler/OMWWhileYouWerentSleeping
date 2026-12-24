@@ -320,7 +320,7 @@ def build_menu(definitions: dict[str, dict[str, object]]) -> ET.Element:
             ET.SubElement(float_menu, "key").text = key
             ET.SubElement(float_menu, "defaultValue").text = "1"
             options = ET.SubElement(float_menu, "options")
-            for percent in range(0, 101, 5):
+            for percent in (*range(0, 101, 5), 200, 1000):
                 option = ET.SubElement(options, "li")
                 ET.SubElement(option, "label").text = f"{percent}%"
                 ET.SubElement(option, "value").text = format(percent / 100, ".2g")
