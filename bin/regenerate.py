@@ -93,6 +93,9 @@ def read_references() -> dict[str, dict[str, object]]:
                 )
             if initial_severity is None or severity_component is None:
                 raise ValueError(f"Missing explicit duration in {path}")
+            component_class = severity_component.get("Class")
+            if not component_class:
+                raise ValueError(f"Missing component Class in {path}")
             severity_per_day = float(required_text(severity_component, "severityPerDay"))
             if severity_per_day == 0:
                 raise ValueError(f"severityPerDay cannot be zero in {path}")
@@ -102,6 +105,7 @@ def read_references() -> dict[str, dict[str, object]]:
                 "label": required_text(root, "label"),
                 "description": required_text(root, "description"),
                 "target": "initialSeverity",
+                "component_class": component_class,
                 "duration_values": [round(days * TICKS_PER_DAY)],
             }
 
@@ -410,7 +414,10 @@ def write_test_list(definitions: dict[str, dict[str, object]]) -> None:
         )
         hediff_list = ET.SubElement(mod_list, "list")
         for def_name in sorted(def_names):
-            ET.SubElement(hediff_list, "li").text = def_name
+            definition = definitions[def_name]
+            hediff = ET.SubElement(hediff_list, "li")
+            ET.SubElement(hediff, "hediff").text = def_name
+            ET.SubElement(hediff, "class").text = str(definition["component_class"])
 
     ET.indent(test_list, space="  ")
     output = (
