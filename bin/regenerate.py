@@ -305,7 +305,8 @@ def build_menu(definitions: dict[str, dict[str, object]]) -> ET.Element:
             ET.SubElement(dropdown, "key").text = key
             ET.SubElement(dropdown, "defaultValue").text = "1"
             label = str(definition["label"])
-            ET.SubElement(dropdown, "label").text = label[0].upper() + label[1:]
+            display_label = label[0].upper() + label[1:]
+            ET.SubElement(dropdown, "label").text = f"{display_label} ({def_name})"
             options = ET.SubElement(dropdown, "options")
             for percent in range(0, 101, 5):
                 option = ET.SubElement(options, "li")
