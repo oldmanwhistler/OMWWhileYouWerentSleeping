@@ -2034,14 +2034,9 @@ This person's genetic material is regrowing. This process doesn't have any direc
         </keys>
       </li>
       <li Class="XmlExtensions.Setting.Text" MayRequire="ReSplice.XOTR.Core">
-        <text>ReSplice - {RS_InfusionComaTicks} ticks or {RS_InfusionComaDays} days
-</text>
+        <text>ReSplice Core</text>
         <font>Medium</font>
         <anchor>Left</anchor>
-        <keys>
-          <li>RS_InfusionComaTicks</li>
-          <li>RS_InfusionComaDays</li>
-        </keys>
       </li>
       <li Class="XmlExtensions.Setting.DropdownButton" MayRequire="ReSplice.XOTR.Core">
         <key>RS_InfusionComaPercent</key>

@@ -286,6 +286,25 @@ def update_menu(menu_root: ET.Element, settings: dict, definitions: dict) -> Non
     if settings_node is None:
         raise ValueError("Menu.xml has no settings section")
     settings_items = list(settings_node)
+    resplice_headers = [
+        item
+        for item in settings_items
+        if item.get("Class") == SETTING_CLASS
+        and item.get("MayRequire") == "ReSplice.XOTR.Core"
+        and item.findtext("font") == "Medium"
+    ]
+    if len(resplice_headers) != 1:
+        raise ValueError(
+            f"Expected one ReSplice Core header, found {len(resplice_headers)}"
+        )
+    resplice_text = resplice_headers[0].find("text")
+    if resplice_text is None:
+        raise ValueError("ReSplice Core header has no text element")
+    resplice_text.text = "ReSplice Core"
+    resplice_keys = resplice_headers[0].find("keys")
+    if resplice_keys is not None:
+        resplice_headers[0].remove(resplice_keys)
+
     seen = set()
     for index, item in enumerate(settings_items):
         if item.get("Class") != DROPDOWN_CLASS:
