@@ -5,10 +5,12 @@ This is a free mod with an AI disclosure so you can easily avoid it if that is y
 ## How AI was used
 
 - [Atlas](https://github.com/lordfelixmotosr/atlas)
-  - scaffolding, testing, machine translation, publishing
+  - testing, publishing
 - VS Code + GitHub Copilot + ReSharper
   - Code completions
+  - Wrote python script to convert hand-picked hediffs to settings menu and XML patch file
 - GTP-6 Luna
+  - generated mod icon and mod preview image
 
 ## Anti-AI
 
