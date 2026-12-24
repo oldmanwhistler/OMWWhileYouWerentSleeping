@@ -2,34 +2,27 @@
 <Patch>
   <Operation Class="XmlExtensions.UseSetting">
     <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
-    <key>DurationPreset</key>
-    <defaultValue>1</defaultValue>
-    <apply>
-      <Operation Class="XmlExtensions.PatchOperationMath">
-        <xpath>/Defs/HediffDef[defName="RegenerationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-        <value>{DurationPreset}</value>
-        <operation>*</operation>
-      </Operation>
-      <Operation Class="XmlExtensions.PatchOperationMath">
-        <xpath>/Defs/HediffDef[defName="ScanningSickness"]/initialSeverity</xpath>
-        <value>{DurationPreset}</value>
-        <operation>*</operation>
-      </Operation>
-      <Operation Class="XmlExtensions.PatchOperationMath">
-        <xpath>/Defs/HediffDef[defName="XenogermLossShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-        <value>{DurationPreset}</value>
-        <operation>*</operation>
-      </Operation>
-      <Operation Class="XmlExtensions.PatchOperationMath">
-        <xpath>/Defs/HediffDef[defName="XenogermReplicating"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-        <value>{DurationPreset}</value>
-        <operation>*</operation>
-      </Operation>
-      <Operation Class="XmlExtensions.PatchOperationMath">
-        <xpath>/Defs/HediffDef[defName="XenogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath>
-        <value>{DurationPreset}</value>
-        <operation>*</operation>
-      </Operation>
-    </apply>
+    <key>RegenerationPercent</key><defaultValue>0.5</defaultValue>
+    <apply><Operation Class="XmlExtensions.PatchOperationMath"><xpath>/Defs/HediffDef[defName="RegenerationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath><value>{RegenerationPercent}</value><operation>*</operation></Operation></apply>
+  </Operation>
+  <Operation Class="XmlExtensions.UseSetting">
+    <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+    <key>ScanningPercent</key><defaultValue>0.5</defaultValue>
+    <apply><Operation Class="XmlExtensions.PatchOperationMath"><xpath>/Defs/HediffDef[defName="ScanningSickness"]/initialSeverity</xpath><value>{ScanningPercent}</value><operation>*</operation></Operation></apply>
+  </Operation>
+  <Operation Class="XmlExtensions.UseSetting">
+    <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+    <key>GeneLossPercent</key><defaultValue>0.5</defaultValue>
+    <apply><Operation Class="XmlExtensions.PatchOperationMath"><xpath>/Defs/HediffDef[defName="XenogermLossShock"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath><value>{GeneLossPercent}</value><operation>*</operation></Operation></apply>
+  </Operation>
+  <Operation Class="XmlExtensions.UseSetting">
+    <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+    <key>GeneRegrowthPercent</key><defaultValue>0.5</defaultValue>
+    <apply><Operation Class="XmlExtensions.PatchOperationMath"><xpath>/Defs/HediffDef[defName="XenogermReplicating"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath><value>{GeneRegrowthPercent}</value><operation>*</operation></Operation></apply>
+  </Operation>
+  <Operation Class="XmlExtensions.UseSetting">
+    <modId>oldmanwhistler.WhileYouWerentSleeping</modId>
+    <key>XenogermComaPercent</key><defaultValue>0.5</defaultValue>
+    <apply><Operation Class="XmlExtensions.PatchOperationMath"><xpath>/Defs/HediffDef[defName="XenogerminationComa"]/comps/li[@Class="HediffCompProperties_Disappears"]/disappearsAfterTicks</xpath><value>{XenogermComaPercent}</value><operation>*</operation></Operation></apply>
   </Operation>
 </Patch>

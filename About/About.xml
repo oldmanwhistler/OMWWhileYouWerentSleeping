@@ -18,6 +18,8 @@
   <loadAfter>
     <li>Ludeon.RimWorld</li>
 	  <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
 	  <li>imranfish.xmlextensions</li>
+    <li>sarg.alphagenes</li>
   </loadAfter>  
 </ModMetaData>
