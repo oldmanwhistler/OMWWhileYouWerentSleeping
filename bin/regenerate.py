@@ -365,6 +365,27 @@ def build_menu(definitions: dict[str, dict[str, object]]) -> ET.Element:
     return menu
 
 
+def test_mod_suffix(mod_id: str) -> str:
+    if mod_id.startswith("Ludeon.RimWorld."):
+        return mod_id.rsplit(".", 1)[1]
+
+    label = MOD_LABELS.get(mod_id)
+    if label is not None:
+        if " - " in label:
+            family, variant = label.split(" - ", 1)
+            acronym = "".join(word[0].upper() for word in family.split())
+            return acronym + "".join(variant.split())
+        if label.endswith(" Core"):
+            return label[: -len(" Core")].replace(" ", "")
+        return label.replace(" ", "")
+
+    return "".join(
+        part[0].upper() + part[1:]
+        for part in mod_id.split(".")[1:]
+        if part
+    )
+
+
 def write_test_list(definitions: dict[str, dict[str, object]]) -> None:
     test_list = ET.Element("Defs")
     definitions_by_mod = {}
@@ -377,6 +398,9 @@ def write_test_list(definitions: dict[str, dict[str, object]]) -> None:
             test_list,
             "OMW_WhileYouWerentSleepingHediffs",
             {"MayRequire": mod_id},
+        )
+        ET.SubElement(mod_list, "defName").text = (
+            f"OMW_WhileYouWerentSleepingHediffs_{test_mod_suffix(mod_id)}"
         )
         hediff_list = ET.SubElement(mod_list, "list")
         for def_name in sorted(def_names):
