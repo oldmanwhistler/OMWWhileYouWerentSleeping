@@ -335,13 +335,16 @@ def build_menu(definitions: dict[str, dict[str, object]]) -> ET.Element:
                 "hours",
             )
             title = label[0].upper() + label[1:]
+            display_key = f"{key}Display"
             description = str(definition["description"]).replace("\\n", "\n")
             text.text = (
-                f"<b>{title} - {tick_tokens} ticks, {day_tokens} days "
-                f"or {hour_tokens} hours</b>\n\n"
+                f"<b>{title} ({def_name}) - {{{display_key}}}%</b>\n\n"
+                f"{tick_tokens} ticks, {day_tokens} days or {hour_tokens} hours\n\n"
                 f"{description}\n"
             )
             keys = ET.SubElement(description_item, "keys")
+            ET.SubElement(keys, "li").text = display_key
+            all_actions.append(make_action(display_key, "100", key, mod_id))
             for unit in ("ticks", "days", "hours"):
                 for action_key in keys_by_unit[unit]:
                     ET.SubElement(keys, "li").text = action_key
